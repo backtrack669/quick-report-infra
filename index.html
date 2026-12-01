@@ -352,6 +352,27 @@
 
                 <!-- Individual Original Thumbnails Grid -->
                 <div id="photoGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+
+                <!-- Multi-Photo WhatsApp Caption Info & Step-2 Quick Send Box -->
+                <div id="multiPhotoWaHelper" class="rounded-xl bg-zinc-900/90 border border-blip-orange/40 p-3.5 space-y-2.5">
+                    <div class="flex items-start gap-2.5">
+                        <svg class="w-4 h-4 text-blip-orange shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        <p id="multiPhotoHelperText" class="text-[11px] sm:text-xs text-zinc-300 leading-relaxed">
+                            Saat menekan <strong>Kirim Foto + Laporan ke WA</strong>, teks laporan otomatis di-<strong>COPY</strong>. Jika kolom keterangan di WhatsApp kosong (khusus Android saat kirim &gt;1 foto), cukup tekan <strong>Tempel (Paste)</strong> di WhatsApp atau gunakan tombol di bawah setelah foto terkirim:
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                        <button type="button" id="btnStepTwoSendText"
+                            class="flex-1 min-w-[180px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-xs transition-all cursor-pointer">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            <span>Langkah 2: Kirim Teks Laporan ke WA</span>
+                        </button>
+                        <button type="button" id="btnHelperCopyText"
+                            class="py-2.5 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs border border-zinc-700 transition-all cursor-pointer">
+                            Copy Teks
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -426,29 +447,29 @@
             <span id="modalPhotoTitle" class="text-xs font-mono font-bold text-blip-orange">Foto #1</span>
             <button type="button" id="btnCloseImageModal"
                 class="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold border border-zinc-700 cursor-pointer">
-                Tutup ×
-            </button>
-        </div>
-        <div class="w-full max-w-2xl max-h-[80vh] flex items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
-            <img id="modalFullImage" src="" alt="Preview Foto Asli" class="max-w-full max-h-[80vh] object-contain">
-        </div>
-    </div>
-
-    <!-- Modal Guide when OS shares files without text caption -->
+    <!-- Modal Guide when OS shares multiple files without text caption -->
     <div id="pasteGuideModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-blip-card border border-blip-orange/60 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
             <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-blip-orange/20 text-blip-orange flex items-center justify-center shrink-0">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
                 </div>
-                <div class="space-y-1">
-                    <h3 class="text-base font-extrabold text-white">Teks Laporan Otomatis Di-COPY!</h3>
+                <div class="space-y-1.5">
+                    <h3 class="text-base font-extrabold text-white">Teks Laporan Sudah Di-COPY!</h3>
                     <p class="text-xs text-zinc-300 leading-relaxed">
-                        Pilih <strong>WhatsApp</strong> &rarr; pilih grup/kontak tujuan &rarr; tekan <strong>PASTE (Tempel)</strong> di kolom keterangan foto jika belum terisi otomatis.
+                        WhatsApp Android tidak mengisi teks otomatis saat mengirim <strong>lebih dari 1 foto</strong> sekaligus.
                     </p>
+                    <ul class="text-xs text-zinc-300 space-y-1 list-disc pl-4">
+                        <li>Tekan <strong>PASTE (Tempel)</strong> di kolom keterangan foto WhatsApp sebelum kirim, <strong>ATAU</strong></li>
+                        <li>Setelah foto terkirim, kembali ke sini dan tekan <strong>Kirim Teks Laporan ke WA</strong>.</li>
+                    </ul>
                 </div>
             </div>
-            <div class="flex justify-end">
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" id="btnModalSendTextWa"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">
+                    Kirim Teks ke WA
+                </button>
                 <button type="button" id="btnClosePasteModal"
                     class="px-4 py-2 rounded-xl bg-blip-orange hover:bg-blip-orangeHover text-white font-bold text-xs cursor-pointer">
                     Mengerti
@@ -918,6 +939,7 @@
              */
             function handlePrimaryShareToWhatsApp() {
                 const reportText = generateReportText();
+                const isAndroid = /Android/i.test(navigator.userAgent);
 
                 // 1. Copy report text synchronously first (no await!)
                 copyTextToClipboardSync(reportText, false);
@@ -929,13 +951,19 @@
                     return;
                 }
 
+                // Highlight Step-2 helper box in workspace for easy follow-up after returning from WA
+                const multiPhotoWaHelper = document.getElementById('multiPhotoWaHelper');
+                if (multiPhotoWaHelper) {
+                    multiPhotoWaHelper.classList.add('ring-2', 'ring-blip-orange');
+                }
+
                 // 3. Photos attached -> Call navigator.share SYNCHRONOUSLY inside click handler
                 let canShareFilesAndText = false;
                 let canShareFilesOnly = false;
 
                 try {
                     if (window.isSecureContext && typeof navigator.canShare === 'function') {
-                        canShareFilesAndText = navigator.canShare({ files: uploadedFiles, text: reportText });
+                        canShareFilesAndText = navigator.canShare({ text: reportText, files: uploadedFiles });
                         if (!canShareFilesAndText) {
                             canShareFilesOnly = navigator.canShare({ files: uploadedFiles });
                         }
@@ -946,14 +974,20 @@
                 }
 
                 if (canShareFilesAndText) {
+                    // Android WhatsApp ignores EXTRA_TEXT when sending >1 file via ACTION_SEND_MULTIPLE
+                    if (isAndroid && uploadedFiles.length > 1) {
+                        pasteGuideModal.classList.remove('hidden');
+                        showToast('Teks laporan di-COPY! Tekan PASTE di caption WhatsApp.', 5000);
+                    }
+
                     navigator.share({
-                        files: uploadedFiles,
-                        text: reportText
+                        text: reportText,
+                        files: uploadedFiles
                     }).catch((err) => {
                         if (err && err.name === 'AbortError') {
+                            pasteGuideModal.classList.add('hidden');
                             showToast('Pengiriman dibatalkan.');
                         } else {
-                            // If combined share rejects on specific Android WebView, retry files-only + clipboard notice
                             pasteGuideModal.classList.remove('hidden');
                             showToast('Teks laporan sudah di-COPY ke clipboard! Tempel (Paste) di caption WhatsApp.', 5000);
                             navigator.share({ files: uploadedFiles }).catch(() => {});
@@ -1160,6 +1194,34 @@
                     const text = generateReportText();
                     copyTextToClipboardSync(text, false);
                     showToast('Membuka WhatsApp dengan teks laporan...');
+                    openWhatsAppWithText(text);
+                });
+            }
+
+            // Step-2 Quick Send Text & Copy Buttons inside Photo Workspace
+            const btnStepTwoSendText = document.getElementById('btnStepTwoSendText');
+            if (btnStepTwoSendText) {
+                btnStepTwoSendText.addEventListener('click', () => {
+                    const text = generateReportText();
+                    copyTextToClipboardSync(text, false);
+                    showToast('Membuka WhatsApp dengan teks laporan...');
+                    openWhatsAppWithText(text);
+                });
+            }
+
+            const btnHelperCopyText = document.getElementById('btnHelperCopyText');
+            if (btnHelperCopyText) {
+                btnHelperCopyText.addEventListener('click', () => {
+                    copyTextToClipboardSync(generateReportText(), true);
+                });
+            }
+
+            const btnModalSendTextWa = document.getElementById('btnModalSendTextWa');
+            if (btnModalSendTextWa) {
+                btnModalSendTextWa.addEventListener('click', () => {
+                    pasteGuideModal.classList.add('hidden');
+                    const text = generateReportText();
+                    copyTextToClipboardSync(text, false);
                     openWhatsAppWithText(text);
                 });
             }
