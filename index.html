@@ -1,358 +1,751 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick Report & Patroli Infra - Technical Support</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Report Preventive Infra - BLIP Integrator Provider</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        blip: {
+                            orange: '#FB5F08',
+                            orangeHover: '#e05000',
+                            orangeGlow: 'rgba(251, 95, 8, 0.25)',
+                            dark: '#09090B',
+                            card: '#121215',
+                            input: '#18181B',
+                            border: '#27272A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        :root {
-            --bg-dark: #0f1115;
-            --card-bg: #181b21;
-            --input-bg: #22262f;
-            --accent: #FB5F08;
-            --accent-hover: #e05204;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border: #2e333d;
+        /* Custom scrollbar & clean number input */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
         }
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            margin: 0;
-            padding: 16px;
-            display: flex;
-            justify-content: center;
+        ::-webkit-scrollbar-track {
+            background: #09090B;
         }
-        .container {
-            width: 100%;
-            max-width: 560px;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 9999px;
         }
-        .header {
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 12px;
-            margin-bottom: 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FB5F08;
         }
-        .header h2 { margin: 0; font-size: 1.2rem; letter-spacing: 0.5px; }
-        .badge {
-            background: rgba(251, 95, 8, 0.15);
-            color: var(--accent);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
+        /* Hide native number spinners */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
         }
-        /* Navigasi Tab */
-        .nav-tabs {
-            display: flex;
-            gap: 6px;
-            background: #111318;
-            padding: 6px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            margin-bottom: 20px;
+        input[type=number] {
+            -moz-appearance: textfield;
         }
-        .tab-btn {
-            flex: 1;
-            padding: 10px 6px;
-            border: none;
-            border-radius: 8px;
-            background: transparent;
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: 0.2s;
+        /* Subtle glowing accent border on focus */
+        .blip-focus:focus-within {
+            border-color: #FB5F08;
+            box-shadow: 0 0 0 3px rgba(251, 95, 8, 0.18);
         }
-        .tab-btn.active {
-            background: var(--accent);
-            color: #fff;
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        .form-group { margin-bottom: 14px; }
-        label {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-            font-weight: 500;
-        }
-        input, select, textarea {
-            width: 100%;
-            background: var(--input-bg);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-        .checkbox-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--input-bg);
-            border: 1px solid var(--border);
-            padding: 8px 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            color: var(--text-main);
-            margin-bottom: 0;
-            user-select: none;
-        }
-        .checkbox-item:hover { border-color: var(--accent); }
-        .checkbox-item input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            margin: 0;
-            accent-color: var(--accent);
-            cursor: pointer;
-        }
-        .row { display: flex; gap: 12px; }
-        .row .form-group { flex: 1; }
-        .preview-box {
-            background: #111318;
-            border: 1px dashed var(--border);
-            border-radius: 8px;
-            padding: 14px;
-            margin-top: 8px;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 0.85rem;
-            white-space: pre-wrap;
-            color: #d1d5db;
-            line-height: 1.45;
-            overflow-x: auto;
-        }
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 18px;
-        }
-        button.action-btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-wa { background: var(--accent); color: #fff; }
-        .btn-wa:hover { background: var(--accent-hover); }
-        .btn-copy { background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border); }
-        .btn-copy:hover { background: #2c313c; }
     </style>
 </head>
-<body>
+<body class="bg-blip-dark text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-blip-orange selection:text-white">
 
-<div class="container">
-    <div class="header">
-        <h2>FIELD REPORT TS</h2>
-        <span class="badge">BLIP NUSRA</span>
+    <!-- Top Accent Bar -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-orange-600 via-blip-orange to-amber-500"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-blip-dark/90 backdrop-blur-md border-b border-blip-border">
+        <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <!-- Brand Badge -->
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blip-orange to-orange-700 flex items-center justify-center shadow-lg shadow-blip-orange/20 shrink-0">
+                    <i data-lucide="radio-tower" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">REPORT PREV INFRA</h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blip-orange/15 text-blip-orange border border-blip-orange/30">
+                            Field Ops
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-zinc-400 font-medium">BLIP Integrator Provider - Field Operations</p>
+                </div>
+            </div>
+
+            <!-- Reset Button -->
+            <button type="button" id="btnReset" title="Reset Form ke Nilai Awal"
+                class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blip-input hover:bg-zinc-800 active:scale-95 text-zinc-300 hover:text-white border border-blip-border transition-all text-xs font-semibold cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-blip-orange"></i>
+                <span>Reset</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6 pb-28 sm:pb-12">
+
+        <!-- Form Card -->
+        <section class="bg-blip-card border border-blip-border rounded-2xl p-4 sm:p-6 shadow-xl space-y-6">
+            <div class="flex items-center justify-between border-b border-blip-border pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-blip-orange animate-pulse"></span>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-zinc-200">Data Inspeksi Infrastruktur</h2>
+                </div>
+                <span id="autoSaveBadge" class="text-[11px] text-zinc-500 flex items-center gap-1">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i> Tersimpan lokal
+                </span>
+            </div>
+
+            <!-- 1. SEGMEN -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <label for="inputSegmen" class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
+                        SEGMEN / RUAS JALUR <span class="text-blip-orange">*</span>
+                    </label>
+                    <button type="button" id="btnFillSample" class="text-[11px] text-blip-orange hover:underline font-medium cursor-pointer">
+                        Isi Contoh Default
+                    </button>
+                </div>
+                <div class="relative blip-focus rounded-xl border border-blip-border bg-blip-input transition-all">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blip-orange"></i>
+                    </div>
+                    <input type="text" id="inputSegmen" list="segmenPresets"
+                        value="Infra Jl. Lingkar Selatan(Dr Sudjono)"
+                        placeholder="Ketik atau pilih segmen rute..."
+                        class="w-full bg-transparent pl-10 pr-10 py-3 text-sm sm:text-base text-white placeholder-zinc-500 focus:outline-none rounded-xl font-medium">
+                    <button type="button" id="btnClearSegmen" title="Hapus teks segmen"
+                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-500 hover:text-zinc-300 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <!-- Preset Datalist -->
+                <datalist id="segmenPresets">
+                    <option value="Infra Jl. Lingkar Selatan(Dr Sudjono)">
+                    <option value="Jalur Pemenang–Tanjung">
+                    <option value="Infra Bypass BIL - Mandalika">
+                    <option value="Segmen Mataram - Cakranegara">
+                    <option value="Jalur Senggigi - Pemenang">
+                    <option value="Infra Praya - Kopang">
+                </datalist>
+                <!-- Quick Preset Chips for Mobile Convenience -->
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                    <button type="button" data-preset="Infra Jl. Lingkar Selatan(Dr Sudjono)"
+                        class="preset-chip text-[11px] px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-400 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">
+                        Lingkar Selatan (Dr Sudjono)
+                    </button>
+                    <button type="button" data-preset="Jalur Pemenang–Tanjung"
+                        class="preset-chip text-[11px] px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-400 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">
+                        Pemenang–Tanjung
+                    </button>
+                    <button type="button" data-preset="Infra Bypass BIL - Mandalika"
+                        class="preset-chip text-[11px] px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-400 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">
+                        Bypass BIL - Mandalika
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. PARAMETER INFRASTRUKTUR (GRID NUMBER STEPPERS) -->
+            <div class="space-y-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
+                    JUMLAH ASET & PARAMETER INFRA
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    
+                    <!-- KABEL -->
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                                <i data-lucide="cable" class="w-3.5 h-3.5 text-blip-orange"></i> KABEL
+                            </span>
+                            <span class="text-[10px] text-zinc-500 font-mono">CORE/SPAN</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            <button type="button" data-target="inputKabel" data-step="-1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                −
+                            </button>
+                            <input type="number" inputmode="numeric" id="inputKabel" value="96" min="0"
+                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputKabel" data-step="1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TIANG -->
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                                <i data-lucide="utility-pole" class="w-3.5 h-3.5 text-blip-orange"></i> TIANG
+                            </span>
+                            <span class="text-[10px] text-zinc-500 font-mono">BTG</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            <button type="button" data-target="inputTiang" data-step="-1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                −
+                            </button>
+                            <input type="number" inputmode="numeric" id="inputTiang" value="15" min="0"
+                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputTiang" data-step="1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ODC -->
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                                <i data-lucide="server" class="w-3.5 h-3.5 text-blip-orange"></i> ODC
+                            </span>
+                            <span class="text-[10px] text-zinc-500 font-mono">UNIT</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            <button type="button" data-target="inputOdc" data-step="-1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                −
+                            </button>
+                            <input type="number" inputmode="numeric" id="inputOdc" value="1" min="0"
+                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputOdc" data-step="1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- JB (Joint Box) -->
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                                <i data-lucide="box" class="w-3.5 h-3.5 text-blip-orange"></i> JB
+                            </span>
+                            <span class="text-[10px] text-zinc-500 font-mono">BOX</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            <button type="button" data-target="inputJb" data-step="-1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                −
+                            </button>
+                            <input type="number" inputmode="numeric" id="inputJb" value="2" min="0"
+                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputJb" data-step="1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SLACK -->
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blip-orange"></i> SLACK
+                            </span>
+                            <span class="text-[10px] text-zinc-500 font-mono">COIL</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            <button type="button" data-target="inputSlack" data-step="-1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                −
+                            </button>
+                            <input type="number" inputmode="numeric" id="inputSlack" value="9" min="0"
+                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputSlack" data-step="1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ODP -->
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                                <i data-lucide="network" class="w-3.5 h-3.5 text-blip-orange"></i> ODP
+                            </span>
+                            <span class="text-[10px] text-zinc-500 font-mono">UNIT</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            <button type="button" data-target="inputOdp" data-step="-1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                −
+                            </button>
+                            <input type="number" inputmode="numeric" id="inputOdp" value="2" min="0"
+                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputOdp" data-step="1"
+                                class="stepper-btn w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3. STATUS & KETERANGAN -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                <!-- STATUS -->
+                <div class="space-y-2">
+                    <label for="inputStatus" class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
+                        STATUS HASIL PENGECEKAN
+                    </label>
+                    <div class="relative blip-focus rounded-xl border border-blip-border bg-blip-input transition-all">
+                        <input type="text" id="inputStatus" list="statusOptions" value="OK"
+                            placeholder="Pilih atau ketik status..."
+                            class="w-full bg-transparent px-3.5 py-3 text-sm sm:text-base font-bold text-emerald-400 placeholder-zinc-500 focus:outline-none rounded-xl uppercase">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-zinc-500">
+                            <i data-lucide="chevrons-up-down" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <datalist id="statusOptions">
+                        <option value="OK">
+                        <option value="NOT OK / TEMUAN">
+                        <option value="PERLU PERBAIKAN">
+                        <option value="ON PROGRESS">
+                    </datalist>
+                    <!-- Quick Status Pills -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" data-status="OK"
+                            class="status-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors cursor-pointer">
+                            OK
+                        </button>
+                        <button type="button" data-status="NOT OK / TEMUAN"
+                            class="status-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 transition-colors cursor-pointer">
+                            NOT OK / TEMUAN
+                        </button>
+                        <button type="button" data-status="PERLU PERBAIKAN"
+                            class="status-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition-colors cursor-pointer">
+                            PERLU PERBAIKAN
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KET (Keterangan) -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="inputKet" class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
+                            KET (KETERANGAN)
+                        </label>
+                        <span class="text-[11px] text-zinc-500">Kosong = otomatis "-"</span>
+                    </div>
+                    <div class="blip-focus rounded-xl border border-blip-border bg-blip-input transition-all">
+                        <textarea id="inputKet" rows="2" placeholder="-"
+                            class="w-full bg-transparent px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none rounded-xl resize-none">-</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Preview Section -->
+        <section class="bg-blip-card border border-blip-border rounded-2xl p-4 sm:p-6 shadow-xl space-y-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 text-blip-orange"></i>
+                    <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">Live Preview Format Laporan</h2>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-400 bg-zinc-900 px-2.5 py-1 rounded-md border border-zinc-800">
+                    WhatsApp Ready
+                </span>
+            </div>
+
+            <!-- Terminal / WhatsApp Message Preview Box -->
+            <div class="relative group">
+                <pre id="previewOutput"
+                    class="w-full bg-[#070709] border border-zinc-800 rounded-xl p-4 font-mono text-xs sm:text-sm text-zinc-100 leading-relaxed whitespace-pre-wrap break-words select-all overflow-x-auto"></pre>
+                <button type="button" id="btnQuickCopyIcon" title="Salin Teks"
+                    class="absolute top-3 right-3 p-2 rounded-lg bg-zinc-800/90 hover:bg-blip-orange text-zinc-300 hover:text-white border border-zinc-700 transition-all cursor-pointer">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Primary Action Buttons (Desktop & Inline) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button type="button" id="btnCopy"
+                class="flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base border border-zinc-700 transition-all shadow-lg cursor-pointer">
+                <i data-lucide="clipboard-copy" class="w-5 h-5 text-blip-orange"></i>
+                <span>Copy Laporan</span>
+            </button>
+
+            <button type="button" id="btnWhatsApp"
+                class="flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-xl bg-blip-orange hover:bg-blip-orangeHover active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-blip-orange/25 transition-all cursor-pointer">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                <span>Kirim ke WhatsApp</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar for Mobile Thumb Reach -->
+    <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-blip-dark/95 backdrop-blur-md border-t border-blip-border p-3 flex items-center gap-2.5">
+        <button type="button" id="btnCopyMobile"
+            class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-zinc-800 active:bg-zinc-700 text-white font-bold text-sm border border-zinc-700 transition-all">
+            <i data-lucide="copy" class="w-4 h-4 text-blip-orange"></i>
+            <span>Copy</span>
+        </button>
+        <button type="button" id="btnWhatsAppMobile"
+            class="flex-[1.5] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blip-orange active:bg-blip-orangeHover text-white font-bold text-sm shadow-lg shadow-blip-orange/30 transition-all">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Kirim ke WhatsApp</span>
+        </button>
     </div>
 
-    <!-- Menu Navigasi Halaman -->
-    <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab('quick-report', this)">Quick Report</button>
-        <button class="tab-btn" onclick="switchTab('patroli-infra', this)">Patroli Infra</button>
-        <button class="tab-btn" onclick="switchTab('prev-infra', this)">Prev Infra</button>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- HALAMAN 1: QUICK REPORT                    -->
-    <!-- ========================================== -->
-    <div id="quick-report" class="tab-content active">
-        <div class="form-group">
-            <label>Tanggal</label>
-            <input type="date" id="tanggal">
-        </div>
-
-        <div class="form-group">
-            <label>Teknisi (Bisa pilih lebih dari satu)</label>
-            <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Irwan" checked> Irwan</label>
-                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Holil"> Holil</label>
-                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Hasan"> Hasan</label>
-                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Reffi"> Reffi</label>
-                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Rio"> Rio</label>
-                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Muza"> Muza</label>
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 border border-blip-orange/60 text-white shadow-2xl shadow-black/80">
+            <div class="w-6 h-6 rounded-full bg-blip-orange/20 flex items-center justify-center text-blip-orange">
+                <i data-lucide="check" class="w-4 h-4"></i>
             </div>
-        </div>
-
-        <div class="form-group">
-            <label>Nama Pelanggan</label>
-            <input type="text" id="pelanggan" placeholder="Contoh: RS Mata Provinsi NTB / Bapelkes">
-        </div>
-
-        <div class="form-group">
-            <label>Alamat</label>
-            <input type="text" id="alamat" placeholder="Contoh: Jl. Harimau No. 1, Mataram">
-        </div>
-
-        <div class="form-group">
-            <label>BSC / BTS</label>
-            <select id="bsc">
-                <option value="">-- Pilih BSC / BTS --</option>
-                <option value="BSC Nutana">BSC Nutana</option>
-                <option value="BSC Pemenang">BSC Pemenang</option>
-                <option value="BSC Praya">BSC Praya</option>
-                <option value="BTS Kuta">BTS Kuta</option>
-                <option value="BTS Trawangan">BTS Trawangan</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label>Activity</label>
-            <select id="activity">
-                <option value="">-- Pilih Activity --</option>
-                <option value="Instalasi VAS">Instalasi VAS</option>
-                <option value="Instalasi FO">Instalasi FO</option>
-                <option value="Maintenance VAS">Maintenance VAS</option>
-                <option value="Maintenance FO">Maintenance FO</option>
-                <option value="Reguler Visit">Reguler Visit</option>
-                <option value="Request Visit">Request Visit</option>
-                <option value="Dismantle">Dismantle</option>
-                <option value="Preventive BTS/BSC">Preventive BTS/BSC</option>
-                <option value="Preventive Infra">Preventive Infra</option>
-            </select>
-        </div>
-
-        <div class="row">
-            <div class="form-group">
-                <label>Jam Mulai</label>
-                <input type="time" id="jamMulai" value="09:00">
-            </div>
-            <div class="form-group">
-                <label>Jam Selesai</label>
-                <input type="time" id="jamSelesai" value="11:30">
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>Status</label>
-            <select id="status">
-                <option value="Done">Done</option>
-                <option value="On Progress">On Progress</option>
-                <option value="Pending">Pending</option>
-                <option value="Monitoring">Monitoring</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label>Keterangan</label>
-            <textarea id="keterangan" rows="2" placeholder="Detail pekerjaan, hasil redaman, atau kendala di lapangan..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label>Next Step</label>
-            <input type="text" id="nextStep" placeholder="Contoh: Monitoring kestabilan link / Selesai">
-        </div>
-
-        <label>Live Preview Output:</label>
-        <div class="preview-box" id="preview"></div>
-
-        <div class="btn-group">
-            <button class="action-btn btn-copy" onclick="copyReport('qr')">Salin Teks</button>
-            <button class="action-btn btn-wa" onclick="sendWA('qr')">Kirim WhatsApp</button>
+            <span id="toastMessage" class="text-sm font-semibold">Teks berhasil disalin!</span>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- HALAMAN 2: PATROLI INFRA                   -->
-    <!-- ========================================== -->
-    <div id="patroli-infra" class="tab-content">
-        <div class="form-group">
-            <label>Tanggal Patroli</label>
-            <input type="date" id="p_tanggal">
-        </div>
+    <!-- Footer -->
+    <footer class="hidden sm:block border-t border-blip-border py-4 text-center text-xs text-zinc-500">
+        &copy; 2026 PT BLIP Integrator Provider &bull; Preventive Maintenance Field Report System
+    </footer>
 
-        <div class="form-group">
-            <label>Teknisi Patroli (Bisa pilih lebih dari satu)</label>
-            <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" name="p_teknisi" value="Irwan" checked> Irwan</label>
-                <label class="checkbox-item"><input type="checkbox" name="p_teknisi" value="Holil"> Holil</label>
-                <label class="checkbox-item"><input type="checkbox" name="p_teknisi" value="Hasan"> Hasan</label>
-                <label class="checkbox-item"><input type="checkbox" name="p_teknisi" value="Reffi"> Reffi</label>
-                <label class="checkbox-item"><input type="checkbox" name="p_teknisi" value="Rio"> Rio</label>
-                <label class="checkbox-item"><input type="checkbox" name="p_teknisi" value="Muza"> Muza</label>
-            </div>
-        </div>
+    <!-- Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
 
-        <div class="form-group">
-            <label>Segmen / Jalur Patroli</label>
-            <input type="text" id="p_jalur" placeholder="Contoh: Jalur Pemenang - Tanjung / Mataram - Praya">
-        </div>
+            // DOM Elements
+            const inputSegmen = document.getElementById('inputSegmen');
+            const inputKabel = document.getElementById('inputKabel');
+            const inputTiang = document.getElementById('inputTiang');
+            const inputOdc = document.getElementById('inputOdc');
+            const inputJb = document.getElementById('inputJb');
+            const inputSlack = document.getElementById('inputSlack');
+            const inputOdp = document.getElementById('inputOdp');
+            const inputStatus = document.getElementById('inputStatus');
+            const inputKet = document.getElementById('inputKet');
+            const previewOutput = document.getElementById('previewOutput');
 
-        <div class="form-group">
-            <label>BSC / BTS Terkait</label>
-            <select id="p_bsc">
-                <option value="">-- Pilih BSC / BTS --</option>
-                <option value="BSC Nutana">BSC Nutana</option>
-                <option value="BSC Pemenang">BSC Pemenang</option>
-                <option value="BSC Praya">BSC Praya</option>
-                <option value="BTS Kuta">BTS Kuta</option>
-                <option value="BTS Trawangan">BTS Trawangan</option>
-            </select>
-        </div>
+            const toastEl = document.getElementById('toast');
+            const toastMsgEl = document.getElementById('toastMessage');
+            let toastTimeout = null;
 
-        <div class="row">
-            <div class="form-group">
-                <label>Jam Mulai</label>
-                <input type="time" id="p_jamMulai" value="09:00">
-            </div>
-            <div class="form-group">
-                <label>Jam Selesai</label>
-                <input type="time" id="p_jamSelesai" value="12:00">
-            </div>
-        </div>
+            const STORAGE_KEY = 'blip_prev_infra_report_v1';
 
-        <div class="form-group">
-            <label>Kondisi Jalur & Tiang</label>
-            <select id="p_kondisi">
-                <option value="Aman / Normal">Aman / Normal</option>
-                <option value="Kabel Andongan / Rendah">Kabel Andongan / Rendah</option>
-                <option value="Tiang Miring / Keropos">Tiang Miring / Keropos</option>
-                <option value="Tertutup Ranting / Pohon">Tertutup Ranting / Pohon</option>
-                <option value="Closure / Slack Terbuka">Closure / Slack Terbuka</option>
-            </select>
-        </div>
+            // Default initial state matching user's exact specification
+            const DEFAULT_STATE = {
+                segmen: 'Infra Jl. Lingkar Selatan(Dr Sudjono)',
+                kabel: '96',
+                tiang: '15',
+                odc: '1',
+                jb: '2',
+                slack: '9',
+                odp: '2',
+                status: 'OK',
+                ket: '-'
+            };
 
-        <div class="form-group">
-            <label>Temuan & Tindakan Lapangan</label>
-            <textarea id="p_temuan" rows="2" placeholder="Contoh: Perapihan kabel slack di depan Puskesmas, pembersihan ranting pohon di titik KM 12..."></textarea>
-        </div>
+            /**
+             * Show non-blocking toast notification
+             */
+            function showToast(message) {
+                toastMsgEl.textContent = message;
+                toastEl.classList.remove('opacity-0', '-translate-y-3');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
 
-        <div class="form-group">
-            <label>Status</label>
-            <select id="p_status">
-                <option value="Done">Done</option>
-                <option value="Butuh Tindakan Lanjutan">Butuh Tindakan Lanjutan</option>
-                <option value="Monitoring">Monitoring</option>
-            </select>
-        </div>
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                    toastEl.classList.add('opacity-0', '-translate-y-3');
+                }, 2600);
+            }
 
-        <div class="form-group">
-            <label>Next Step</label>
-            <input type="text" id="p_nextStep" placeholder="Contoh: Penjadwalan penarikan ulang / Aman terkendali">
+            /**
+             * Update status input text color dynamically based on value
+             */
+            function updateStatusColor(val) {
+                const upper = val.trim().toUpperCase();
+                inputStatus.classList.remove('text-emerald-400', 'text-rose-400', 'text-amber-400', 'text-white');
+                if (upper === 'OK') {
+                    inputStatus.classList.add('text-emerald-400');
+                } else if (upper.includes('NOT OK') || upper.includes('TEMUAN') || upper.includes('RUSAK')) {
+                    inputStatus.classList.add('text-rose-400');
+                } else if (upper.includes('PERLU') || upper.includes('PROGRESS')) {
+                    inputStatus.classList.add('text-amber-400');
+                } else {
+                    inputStatus.classList.add('text-white');
+                }
+            }
+
+            /**
+             * Format report text strictly according to required structure
+             */
+            function generateReportText() {
+                const segmen = inputSegmen.value.trim() || '-';
+                const kabel = inputKabel.value !== '' ? inputKabel.value : '0';
+                const tiang = inputTiang.value !== '' ? inputTiang.value : '0';
+                const odc = inputOdc.value !== '' ? inputOdc.value : '0';
+                const jb = inputJb.value !== '' ? inputJb.value : '0';
+                const slack = inputSlack.value !== '' ? inputSlack.value : '0';
+                const odp = inputOdp.value !== '' ? inputOdp.value : '0';
+                const status = inputStatus.value.trim() || 'OK';
+                
+                // Format KET: if "-" or empty -> "KET :-", otherwise "KET : [teks]"
+                const rawKet = inputKet.value.trim();
+                let ketFormatted = '-';
+                if (rawKet === '' || rawKet === '-') {
+                    ketFormatted = '-';
+                } else {
+                    ketFormatted = ' ' + rawKet;
+                }
+
+                return [
+                    '==> REPORT PREV INFRA <==',
+                    `SEGMEN : ${segmen}`,
+                    `KABEL : ${kabel}`,
+                    `TIANG : ${tiang}`,
+                    `ODC : ${odc}`,
+                    `JB : ${jb}`,
+                    `SLACK : ${slack}`,
+                    `ODP : ${odp}`,
+                    `STATUS : ${status}`,
+                    `KET :${ketFormatted}`
+                ].join('\n');
+            }
+
+            /**
+             * Render live preview and save draft to localStorage
+             */
+            function updatePreview() {
+                const report = generateReportText();
+                previewOutput.textContent = report;
+                updateStatusColor(inputStatus.value);
+
+                // Save draft locally so accidental refresh doesn't lose field data
+                try {
+                    const currentData = {
+                        segmen: inputSegmen.value,
+                        kabel: inputKabel.value,
+                        tiang: inputTiang.value,
+                        odc: inputOdc.value,
+                        jb: inputJb.value,
+                        slack: inputSlack.value,
+                        odp: inputOdp.value,
+                        status: inputStatus.value,
+                        ket: inputKet.value
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData));
+                } catch (e) {
+                    // Ignore storage quota errors
+                }
+            }
+
+            /**
+             * Load saved draft if available
+             */
+            function loadSavedState() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        inputSegmen.value = data.segmen ?? DEFAULT_STATE.segmen;
+                        inputKabel.value = data.kabel ?? DEFAULT_STATE.kabel;
+                        inputTiang.value = data.tiang ?? DEFAULT_STATE.tiang;
+                        inputOdc.value = data.odc ?? DEFAULT_STATE.odc;
+                        inputJb.value = data.jb ?? DEFAULT_STATE.jb;
+                        inputSlack.value = data.slack ?? DEFAULT_STATE.slack;
+                        inputOdp.value = data.odp ?? DEFAULT_STATE.odp;
+                        inputStatus.value = data.status ?? DEFAULT_STATE.status;
+                        inputKet.value = data.ket ?? DEFAULT_STATE.ket;
+                    }
+                } catch (e) {
+                    // Fallback to defaults
+                }
+                updatePreview();
+            }
+
+            /**
+             * Copy text to clipboard reliably (supports mobile & iframe environments)
+             */
+            function copyReportToClipboard() {
+                const text = generateReportText();
+
+                // Primary fallback method using hidden textarea + execCommand for universal iFrame/mobile support
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.top = '-9999px';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+
+                let copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (err) {
+                    copied = false;
+                }
+                document.body.removeChild(textArea);
+
+                if (copied) {
+                    showToast('Teks berhasil disalin!');
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast('Teks berhasil disalin!'))
+                        .catch(() => showToast('Gagal menyalin, silakan salin manual dari kotak preview.'));
+                } else {
+                    showToast('Silakan salin teks dari kotak preview.');
+                }
+            }
+
+            /**
+             * Send report directly to WhatsApp (Mobile App deep-link with Web fallback)
+             */
+            function sendToWhatsApp() {
+                const text = generateReportText();
+                const encodedText = encodeURIComponent(text);
+
+                // Detect mobile device
+                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+                if (isMobile) {
+                    // Attempt direct native WhatsApp app scheme first
+                    const appUrl = `whatsapp://send?text=${encodedText}`;
+                    const webFallbackUrl = `https://wa.me/?text=${encodedText}`;
+
+                    const start = Date.now();
+                    window.location.href = appUrl;
+
+                    // Fallback to wa.me if native protocol doesn't switch app within 1.2s
+                    setTimeout(() => {
+                        if (Date.now() - start < 1800 && document.hasFocus()) {
+                            window.open(webFallbackUrl, '_blank', 'noopener,noreferrer');
+                        }
+                    }, 1200);
+                } else {
+                    // Desktop / Laptop -> open wa.me in new tab
+                    window.open(`https://wa.me/?text=${encodedText}`, '_blank', 'noopener,noreferrer');
+                }
+            }
+
+            // Attach Input Event Listeners for Real-Time Preview
+            const allInputs = [
+                inputSegmen, inputKabel, inputTiang, inputOdc,
+                inputJb, inputSlack, inputOdp, inputStatus, inputKet
+            ];
+
+            allInputs.forEach(el => {
+                el.addEventListener('input', updatePreview);
+                el.addEventListener('change', updatePreview);
+            });
+
+            // Number Stepper Buttons (- / +)
+            document.querySelectorAll('.stepper-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-target');
+                    const step = parseInt(btn.getAttribute('data-step'), 10);
+                    const targetInput = document.getElementById(targetId);
+                    if (!targetInput) return;
+
+                    const currentVal = parseInt(targetInput.value, 10) || 0;
+                    const nextVal = Math.max(0, currentVal + step);
+                    targetInput.value = nextVal;
+                    updatePreview();
+                });
+            });
+
+            // Quick Segmen Preset Chips
+            document.querySelectorAll('.preset-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    inputSegmen.value = chip.getAttribute('data-preset');
+                    updatePreview();
+                });
+            });
+
+            // Quick Status Pills
+            document.querySelectorAll('.status-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    inputStatus.value = pill.getAttribute('data-status');
+                    updatePreview();
+                });
+            });
+
+            // Clear Segmen Button
+            document.getElementById('btnClearSegmen').addEventListener('click', () => {
+                inputSegmen.value = '';
+                inputSegmen.focus();
+                updatePreview();
+            });
+
+            // Fill Default Example Button
+            document.getElementById('btnFillSample').addEventListener('click', () => {
+                inputSegmen.value = DEFAULT_STATE.segmen;
+                inputKabel.value = DEFAULT_STATE.kabel;
+                inputTiang.value = DEFAULT_STATE.tiang;
+                inputOdc.value = DEFAULT_STATE.odc;
+                inputJb.value = DEFAULT_STATE.jb;
+                inputSlack.value = DEFAULT_STATE.slack;
+                inputOdp.value = DEFAULT_STATE.odp;
+                inputStatus.value = DEFAULT_STATE.status;
+                inputKet.value = DEFAULT_STATE.ket;
+                updatePreview();
+                showToast('Contoh laporan default dimuat!');
+            });
+
+            // Reset Form Button (Clears to clean zero/empty state for new field entry)
+            document.getElementById('btnReset').addEventListener('click', () => {
+                inputSegmen.value = '';
+                inputKabel.value = '0';
+                inputTiang.value = '0';
+                inputOdc.value = '0';
+                inputJb.value = '0';
+                inputSlack.value = '0';
+                inputOdp.value = '0';
+                inputStatus.value = 'OK';
+                inputKet.value = '-';
+                localStorage.removeItem(STORAGE_KEY);
+                updatePreview();
+                inputSegmen.focus();
+                showToast('Form berhasil direset!');
+            });
+
+            // Copy & WhatsApp Action Bindings (Desktop, Inline, Mobile Sticky, Quick Icon)
+            document.getElementById('btnCopy').addEventListener('click', copyReportToClipboard);
+            document.getElementById('btnCopyMobile').addEventListener('click', copyReportToClipboard);
+            document.getElementById('btnQuickCopyIcon').addEventListener('click', copyReportToClipboard);
+
+            document.getElementById('btnWhatsApp').addEventListener('click', sendToWhatsApp);
+            document.getElementById('btnWhatsAppMobile').addEventListener('click', sendToWhatsApp);
+
+            // Initial load
+            loadSavedState();
+        });
+    </script>
+</body>
+</html>
