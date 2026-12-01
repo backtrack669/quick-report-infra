@@ -300,23 +300,42 @@
             </div>
         </section>
 
-        <!-- SECTION 2: DOKUMENTASI FOTO PREVENTIVE (APA ADANYA / ORIGINAL) -->
+        <!-- SECTION 2: DOKUMENTASI FOTO PREVENTIVE (KOMPRESI STANDAR WHATSAPP) -->
         <section class="bg-blip-card border border-blip-border rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between gap-2 flex-wrap border-b border-blip-border pb-3">
                 <div class="flex items-center gap-2">
                     <svg class="w-4 h-4 text-blip-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
                     </svg>
-                    <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">Foto Hasil Preventive (Asli)</h2>
+                    <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">Foto Hasil Preventive</h2>
                 </div>
                 <span id="envModeBadge" class="text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800">
-                    Kirim Foto Apa Adanya
+                    Kompresi Standar WA
                 </span>
             </div>
 
-            <p class="text-xs text-zinc-400 leading-relaxed">
-                Foto dikirim <strong class="text-zinc-200">100% asli apa adanya</strong> (tidak digabung menjadi kolase dan tidak diubah) langsung bersama teks laporan ke WhatsApp.
-            </p>
+            <!-- WhatsApp Compression Mode Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-zinc-900/80 border border-zinc-800 rounded-xl p-3">
+                <div class="space-y-0.5">
+                    <div class="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Auto-Kompresi Standar WhatsApp</span>
+                    </div>
+                    <p class="text-[11px] text-zinc-400">
+                        Mendukung upload banyak foto (&gt;40 foto) tanpa lag &amp; hemat kuota.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 shrink-0">
+                    <button type="button" data-wa-preset="standard"
+                        class="wa-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold border bg-blip-orange text-white border-blip-orange transition-all cursor-pointer">
+                        Standar WA (1600px)
+                    </button>
+                    <button type="button" data-wa-preset="lite"
+                        class="wa-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold border bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-zinc-200 transition-all cursor-pointer">
+                        Hemat &gt;50 Foto (1280px)
+                    </button>
+                </div>
+            </div>
 
             <!-- Hidden File Inputs -->
             <input type="file" id="inputCamera" accept="image/*" capture="environment" class="hidden">
@@ -337,21 +356,48 @@
                     <div class="w-8 h-8 rounded-lg bg-blip-orange/15 group-hover:bg-blip-orange text-blip-orange group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
                     </div>
-                    <span>Galeri</span>
+                    <span>Galeri (Multi)</span>
                 </button>
+            </div>
+
+            <!-- Sequential Compression Progress Bar -->
+            <div id="compressionProgressBox" class="hidden rounded-xl bg-zinc-900 border border-blip-orange/50 p-3.5 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                    <span id="compressionProgressLabel" class="font-bold text-blip-orange">Mengompresi foto standar WhatsApp...</span>
+                    <span id="compressionProgressCount" class="font-mono font-bold text-zinc-200">0 / 0</span>
+                </div>
+                <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                    <div id="compressionProgressBar" class="h-full bg-blip-orange transition-all duration-150" style="width: 0%"></div>
+                </div>
             </div>
 
             <!-- Photo Thumbnails Container -->
             <div id="photoWorkspace" class="hidden space-y-3 pt-2 border-t border-blip-border/70">
-                <div class="flex items-center justify-between">
-                    <span id="photoCountLabel" class="text-xs font-bold text-zinc-300">0 Foto Terlampir</span>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="photoCountLabel" class="text-xs font-bold text-zinc-200">0 Foto Terlampir</span>
+                        <span id="compressionSummaryPill" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            0 MB → 0 MB
+                        </span>
+                    </div>
                     <button type="button" id="btnClearAllPhotos" class="text-xs text-rose-400 hover:underline font-semibold cursor-pointer">
                         Hapus Semua Foto
                     </button>
                 </div>
 
-                <!-- Individual Original Thumbnails Grid -->
-                <div id="photoGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                <!-- Smart Batch Share Panel (Appears automatically when > 30 photos) -->
+                <div id="batchSharePanel" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/40 p-3.5 space-y-2.5">
+                    <div class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <div class="text-[11px] sm:text-xs text-amber-100 leading-relaxed">
+                            <strong class="text-amber-300">Mode Kirim Batch Aktif (&gt;30 Foto):</strong> WhatsApp membatasi maksimal <strong>30 foto per 1x kirim</strong>. Gunakan tombol batch di bawah agar semua foto terkirim tanpa gagal:
+                        </div>
+                    </div>
+                    <div id="batchButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Individual Compressed Thumbnails Grid -->
+                <div id="photoGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
 
                 <!-- Multi-Photo WhatsApp Caption Info & Step-2 Quick Send Box -->
                 <div id="multiPhotoWaHelper" class="rounded-xl bg-zinc-900/90 border border-blip-orange/40 p-3.5 space-y-2.5">
@@ -433,20 +479,30 @@
     <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-blip-dark/95 backdrop-blur-md border-t border-blip-border p-3 flex items-center gap-2">
         <button type="button" id="btnCopyMobile"
             class="flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-zinc-800 active:bg-zinc-700 text-white font-bold text-xs border border-zinc-700">
+            <svg class="w-4 h-4 text-blip-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span id="btnCopyMobileLabel">Copy Laporan</span>
         </button>
         <button type="button" id="btnShareWaMobile"
-            class="flex-[2] flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-blip-orange active:bg-blip-orangeHover text-white font-extrabold text-xs shadow-lg shadow-blip-orange/30">
+            class="flex-[1.35] flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-blip-orange active:bg-blip-orangeHover text-white font-extrabold text-xs shadow-lg shadow-blip-orange/25">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             <span id="btnMobilePrimaryLabel">Kirim ke WhatsApp</span>
         </button>
     </div>
 
-    <!-- Full Image Lightbox Modal (Tap-to-view original photo) -->
+    <!-- Full Image Lightbox Modal (Tap-to-view compressed photo) -->
     <div id="imagePreviewModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4">
-        <div class="w-full max-w-2xl flex items-center justify-between mb-3">
-            <span id="modalPhotoTitle" class="text-xs font-mono font-bold text-blip-orange">Foto #1</span>
+        <div class="w-full max-w-2xl flex items-center justify-between gap-2 mb-3">
+            <span id="modalPhotoTitle" class="text-xs font-mono font-bold text-blip-orange truncate">Foto #1</span>
             <button type="button" id="btnCloseImageModal"
-                class="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold border border-zinc-700 cursor-pointer">
+                class="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold border border-zinc-700 cursor-pointer shrink-0">
+                Tutup
+            </button>
+        </div>
+        <div class="max-w-2xl w-full max-h-[80vh] flex items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+            <img id="modalFullImage" src="" alt="Preview Foto" class="max-w-full max-h-[80vh] object-contain">
+        </div>
+    </div>
+
     <!-- Modal Guide when OS shares multiple files without text caption -->
     <div id="pasteGuideModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-blip-card border border-blip-orange/60 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
@@ -515,6 +571,13 @@
             const inputGallery = document.getElementById('inputGallery');
             const photoWorkspace = document.getElementById('photoWorkspace');
             const photoCountLabel = document.getElementById('photoCountLabel');
+            const compressionSummaryPill = document.getElementById('compressionSummaryPill');
+            const compressionProgressBox = document.getElementById('compressionProgressBox');
+            const compressionProgressLabel = document.getElementById('compressionProgressLabel');
+            const compressionProgressCount = document.getElementById('compressionProgressCount');
+            const compressionProgressBar = document.getElementById('compressionProgressBar');
+            const batchSharePanel = document.getElementById('batchSharePanel');
+            const batchButtonsGrid = document.getElementById('batchButtonsGrid');
             const photoGrid = document.getElementById('photoGrid');
             const fallbackInstructionBanner = document.getElementById('fallbackInstructionBanner');
             const previewAttachmentTag = document.getElementById('previewAttachmentTag');
@@ -533,10 +596,20 @@
             let toastTimer = null;
 
             const STORAGE_KEY = 'blip_prev_infra_report_v4';
+            const WA_BATCH_LIMIT = 30; // WhatsApp max attachments per single share intent
 
-            // Store original File objects 100% as-is ("apa adanya")
-            let uploadedFiles = [];
-            let previewObjectUrls = [];
+            // WhatsApp compression presets
+            const WA_COMPRESSION_PRESETS = {
+                standard: { maxDim: 1600, quality: 0.78, label: 'Standar WA 1600px' },
+                lite: { maxDim: 1280, quality: 0.72, label: 'Hemat WA 1280px' }
+            };
+            let activePresetKey = 'standard';
+
+            // Store compressed WhatsApp-ready items: { file, thumbUrl, originalSize, compressedSize }
+            let uploadedPhotos = [];
+            let sentBatchIndices = new Set();
+            let activeLightboxUrl = null;
+            let isCompressing = false;
 
             const DEFAULT_VALUES = {
                 segmen: 'Infra Jl. Lingkar Selatan(Dr Sudjono)',
@@ -585,37 +658,14 @@
             setInterval(updateClock, 15000);
 
             /**
-             * Detect OS File Share Capability
+             * Display floating toast notification
              */
-            function detectShareSupport() {
-                let supportsDirectFileShare = false;
-                try {
-                    if (window.isSecureContext && typeof navigator.canShare === 'function') {
-                        const testFile = new File([new Uint8Array([1])], 'test.jpg', { type: 'image/jpeg' });
-                        supportsDirectFileShare = navigator.canShare({ files: [testFile] });
-                    }
-                } catch (e) {
-                    supportsDirectFileShare = false;
-                }
-
-                if (supportsDirectFileShare) {
-                    envModeBadge.textContent = 'Direct Share Foto + Teks WA';
-                    envModeBadge.className = 'text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-                } else {
-                    envModeBadge.textContent = 'Foto Asli (Auto-Download + WA)';
-                    envModeBadge.className = 'text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
-                }
-                return supportsDirectFileShare;
-            }
-            detectShareSupport();
-
-            /**
-             * Show non-blocking Toast
-             */
-            function showToast(msg, duration = 3200) {
-                toastMsgEl.textContent = msg;
+            function showToast(message, duration = 3000) {
+                if (!toastEl || !toastMsgEl) return;
+                toastMsgEl.textContent = message;
                 toastEl.classList.remove('opacity-0', '-translate-y-3');
                 toastEl.classList.add('opacity-100', 'translate-y-0');
+
                 if (toastTimer) clearTimeout(toastTimer);
                 toastTimer = setTimeout(() => {
                     toastEl.classList.remove('opacity-100', 'translate-y-0');
@@ -624,52 +674,19 @@
             }
 
             /**
-             * Synchronous-first Clipboard Copy so user-gesture token is never lost
-             */
-            function copyTextToClipboardSync(text, showNotification = true) {
-                let success = false;
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.top = '-9999px';
-                ta.style.left = '-9999px';
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                try {
-                    success = document.execCommand('copy');
-                } catch (e) {
-                    success = false;
-                }
-                document.body.removeChild(ta);
-
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(text).catch(() => {});
-                    success = true;
-                }
-
-                if (success && showNotification) {
-                    showToast('Teks laporan berhasil di-COPY!');
-                }
-                return success;
-            }
-
-            /**
-             * Generate exact required report text
+             * Build formatted preventive infrastructure report string
              */
             function generateReportText() {
-                const segmen = inputSegmen.value.trim() || '-';
-                const kabel = inputKabel.value !== '' ? inputKabel.value : '0';
-                const tiang = inputTiang.value !== '' ? inputTiang.value : '0';
-                const odc = inputOdc.value !== '' ? inputOdc.value : '0';
-                const jb = inputJb.value !== '' ? inputJb.value : '0';
-                const slack = inputSlack.value !== '' ? inputSlack.value : '0';
-                const odp = inputOdp.value !== '' ? inputOdp.value : '0';
-                const status = inputStatus.value.trim() || 'OK';
-
-                const rawKet = inputKet.value.trim();
-                const ketLine = (rawKet === '' || rawKet === '-') ? 'KET :-' : `KET : ${rawKet}`;
+                const segmen = (inputSegmen.value || '').trim() || '-';
+                const kabel = String(parseInt(inputKabel.value, 10) || 0);
+                const tiang = String(parseInt(inputTiang.value, 10) || 0);
+                const odc = String(parseInt(inputOdc.value, 10) || 0);
+                const jb = String(parseInt(inputJb.value, 10) || 0);
+                const slack = String(parseInt(inputSlack.value, 10) || 0);
+                const odp = String(parseInt(inputOdp.value, 10) || 0);
+                const status = (inputStatus.value || '').trim().toUpperCase() || 'OK';
+                const rawKet = (inputKet.value || '').trim();
+                const ketLine = rawKet ? `KET : ${rawKet}` : 'KET :-';
 
                 return [
                     '==> REPORT PREV INFRA <==',
@@ -686,63 +703,78 @@
             }
 
             /**
-             * Highlight active core chip matching KABEL input
+             * Synchronous clipboard copy compatible with mobile browsers & iframe sandboxes
              */
-            function updateCoreChipsUI(val) {
-                document.querySelectorAll('.core-chip').forEach(chip => {
-                    const c = chip.getAttribute('data-core');
-                    if (c === String(val)) {
-                        chip.className = 'core-chip py-1 rounded bg-blip-orange text-white text-[10px] font-mono font-extrabold border border-blip-orange transition-colors cursor-pointer';
-                    } else {
-                        chip.className = 'core-chip py-1 rounded bg-zinc-900 hover:bg-blip-orange/25 text-zinc-300 hover:text-blip-orange text-[10px] font-mono font-bold border border-zinc-800 transition-colors cursor-pointer';
-                    }
-                });
+            function copyTextToClipboardSync(text, notify = true) {
+                let success = false;
+                try {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.setAttribute('readonly', '');
+                    textarea.style.position = 'fixed';
+                    textarea.style.top = '-9999px';
+                    textarea.style.left = '-9999px';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    textarea.setSelectionRange(0, textarea.value.length);
+                    success = document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                } catch (e) {
+                    success = false;
+                }
+
+                if (!success && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                    success = true;
+                }
+
+                if (success && notify) {
+                    showToast('Teks laporan berhasil disalin!');
+                }
+                return success;
             }
 
             /**
-             * Update status pill styling
+             * Update status pill highlights and input color indicator
              */
-            function updateStatusUI(val) {
-                const upper = val.trim().toUpperCase();
-                inputStatus.classList.remove('text-emerald-400', 'text-rose-400', 'text-amber-400', 'text-white');
-
-                if (upper === 'OK') {
-                    inputStatus.classList.add('text-emerald-400');
-                } else if (upper.includes('NOT OK')) {
-                    inputStatus.classList.add('text-rose-400');
-                } else if (upper.includes('PERLU') || upper.includes('TEMUAN')) {
-                    inputStatus.classList.add('text-amber-400');
+            function updateStatusIndicators(statusUpper) {
+                if (statusUpper === 'OK') {
+                    inputStatus.className = 'w-full bg-transparent px-3.5 py-2.5 text-sm font-bold text-emerald-400 placeholder-zinc-500 focus:outline-none rounded-xl uppercase';
+                } else if (statusUpper.includes('NOT OK')) {
+                    inputStatus.className = 'w-full bg-transparent px-3.5 py-2.5 text-sm font-bold text-rose-400 placeholder-zinc-500 focus:outline-none rounded-xl uppercase';
                 } else {
-                    inputStatus.classList.add('text-white');
+                    inputStatus.className = 'w-full bg-transparent px-3.5 py-2.5 text-sm font-bold text-amber-400 placeholder-zinc-500 focus:outline-none rounded-xl uppercase';
                 }
 
                 document.querySelectorAll('.status-pill').forEach(pill => {
-                    const st = pill.getAttribute('data-status');
-                    pill.className = 'status-pill py-2.5 px-1.5 rounded-xl text-[10px] sm:text-[11px] leading-tight font-extrabold border transition-all cursor-pointer';
-                    if (st === upper) {
-                        if (st === 'OK') {
-                            pill.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-500');
-                        } else if (st === 'NOT OK') {
-                            pill.classList.add('bg-rose-500/20', 'text-rose-300', 'border-rose-500');
-                        } else {
-                            pill.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-500');
-                        }
+                    const pillVal = (pill.getAttribute('data-status') || '').toUpperCase();
+                    const isActive = pillVal === statusUpper;
+                    if (isActive && pillVal === 'OK') {
+                        pill.className = 'status-pill py-2.5 px-1.5 rounded-xl text-[11px] font-extrabold border transition-all cursor-pointer bg-emerald-500/20 text-emerald-300 border-emerald-500/60';
+                    } else if (isActive && pillVal === 'NOT OK') {
+                        pill.className = 'status-pill py-2.5 px-1.5 rounded-xl text-[11px] font-extrabold border transition-all cursor-pointer bg-rose-500/20 text-rose-300 border-rose-500/60';
+                    } else if (isActive) {
+                        pill.className = 'status-pill py-2.5 px-1.5 rounded-xl text-[10px] leading-tight font-extrabold border transition-all cursor-pointer bg-amber-500/20 text-amber-300 border-amber-500/60';
                     } else {
-                        pill.classList.add('bg-zinc-900', 'text-zinc-400', 'border-zinc-800', 'hover:border-zinc-700');
+                        pill.className = 'status-pill py-2.5 px-1.5 rounded-xl text-[10px] leading-tight font-extrabold border transition-all cursor-pointer bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-zinc-700';
                     }
                 });
             }
 
             /**
-             * Update Live Preview & Persist Draft
+             * Refresh live preview box and auto-save draft to localStorage
              */
             function updatePreview() {
-                previewOutput.textContent = generateReportText();
-                updateStatusUI(inputStatus.value);
-                updateCoreChipsUI(inputKabel.value);
+                const reportText = generateReportText();
+                if (previewOutput) {
+                    previewOutput.textContent = reportText;
+                }
+
+                const statusUpper = (inputStatus.value || '').trim().toUpperCase();
+                updateStatusIndicators(statusUpper);
 
                 try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    const draft = {
                         segmen: inputSegmen.value,
                         kabel: inputKabel.value,
                         tiang: inputTiang.value,
@@ -752,31 +784,62 @@
                         odp: inputOdp.value,
                         status: inputStatus.value,
                         ket: inputKet.value
-                    }));
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
                 } catch (e) {}
             }
 
+            /**
+             * Restore saved form values from localStorage on page load
+             */
             function loadSavedDraft() {
                 try {
-                    const saved = localStorage.getItem(STORAGE_KEY);
-                    if (saved) {
-                        const d = JSON.parse(saved);
-                        inputSegmen.value = d.segmen ?? DEFAULT_VALUES.segmen;
-                        inputKabel.value = d.kabel ?? DEFAULT_VALUES.kabel;
-                        inputTiang.value = d.tiang ?? DEFAULT_VALUES.tiang;
-                        inputOdc.value = d.odc ?? DEFAULT_VALUES.odc;
-                        inputJb.value = d.jb ?? DEFAULT_VALUES.jb;
-                        inputSlack.value = d.slack ?? DEFAULT_VALUES.slack;
-                        inputOdp.value = d.odp ?? DEFAULT_VALUES.odp;
-                        inputStatus.value = d.status ?? DEFAULT_VALUES.status;
-                        inputKet.value = d.ket ?? DEFAULT_VALUES.ket;
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const saved = JSON.parse(raw);
+                        if (saved && typeof saved === 'object') {
+                            if (typeof saved.segmen === 'string') inputSegmen.value = saved.segmen;
+                            if (saved.kabel !== undefined) inputKabel.value = saved.kabel;
+                            if (saved.tiang !== undefined) inputTiang.value = saved.tiang;
+                            if (saved.odc !== undefined) inputOdc.value = saved.odc;
+                            if (saved.jb !== undefined) inputJb.value = saved.jb;
+                            if (saved.slack !== undefined) inputSlack.value = saved.slack;
+                            if (saved.odp !== undefined) inputOdp.value = saved.odp;
+                            if (typeof saved.status === 'string') inputStatus.value = saved.status;
+                            if (typeof saved.ket === 'string') inputKet.value = saved.ket;
+                        }
                     }
                 } catch (e) {}
                 updatePreview();
             }
 
             /**
-             * Format original file size (KB / MB)
+             * Detect OS File Share Capability
+             */
+            function detectShareSupport() {
+                let supportsDirectFileShare = false;
+                try {
+                    if (window.isSecureContext && typeof navigator.canShare === 'function') {
+                        const testFile = new File([new Uint8Array([1])], 'test.jpg', { type: 'image/jpeg' });
+                        supportsDirectFileShare = navigator.canShare({ files: [testFile] });
+                    }
+                } catch (e) {
+                    supportsDirectFileShare = false;
+                }
+
+                if (supportsDirectFileShare) {
+                    envModeBadge.textContent = 'Kompresi WA • Direct Share';
+                    envModeBadge.className = 'text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                } else {
+                    envModeBadge.textContent = 'Kompresi WA • Auto-Download';
+                    envModeBadge.className = 'text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                }
+                return supportsDirectFileShare;
+            }
+            detectShareSupport();
+
+            /**
+             * Format file size (KB / MB)
              */
             function formatFileSize(bytes) {
                 if (bytes < 1024) return bytes + ' B';
@@ -785,24 +848,261 @@
             }
 
             /**
-             * Revoke existing ObjectURLs to prevent memory leaks
+             * Clear all stored photos and revoke thumbnail ObjectURLs cleanly
              */
-            function revokePreviewUrls() {
-                previewObjectUrls.forEach(url => {
-                    try { URL.revokeObjectURL(url); } catch (e) {}
+            function clearAllPhotosState() {
+                uploadedPhotos.forEach(item => {
+                    if (item.thumbUrl) {
+                        try { URL.revokeObjectURL(item.thumbUrl); } catch (e) {}
+                    }
                 });
-                previewObjectUrls = [];
+                uploadedPhotos = [];
+                sentBatchIndices.clear();
             }
 
             /**
-             * Render Original Photo Thumbnails Grid (100% As-Is)
+             * Compress a single photo using WhatsApp standard dimensions & JPEG quality.
+             * Uses sequential offscreen canvas with immediate memory release so 50-100+ photos
+             * can be processed without mobile browser RAM crashes.
+             */
+            function compressImageForWhatsApp(rawFile, indexNumber) {
+                return new Promise((resolve) => {
+                    const preset = WA_COMPRESSION_PRESETS[activePresetKey] || WA_COMPRESSION_PRESETS.standard;
+                    const tempUrl = URL.createObjectURL(rawFile);
+                    const img = new Image();
+                    img.decoding = 'async';
+
+                    img.onload = () => {
+                        try {
+                            const origW = img.naturalWidth || img.width || 1280;
+                            const origH = img.naturalHeight || img.height || 960;
+
+                            // Calculate WhatsApp proportional target size (max 1600px or 1280px)
+                            let targetW = origW;
+                            let targetH = origH;
+                            const longestEdge = Math.max(origW, origH);
+                            if (longestEdge > preset.maxDim) {
+                                const scale = preset.maxDim / longestEdge;
+                                targetW = Math.round(origW * scale);
+                                targetH = Math.round(origH * scale);
+                            }
+
+                            // 1. Render WhatsApp-compressed JPEG
+                            const canvas = document.createElement('canvas');
+                            canvas.width = targetW;
+                            canvas.height = targetH;
+                            const ctx = canvas.getContext('2d', { alpha: false });
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillRect(0, 0, targetW, targetH);
+                            ctx.imageSmoothingEnabled = true;
+                            ctx.imageSmoothingQuality = 'high';
+                            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                            // 2. Render lightweight 220px thumbnail for smooth grid scrolling even at 100+ photos
+                            const thumbScale = Math.min(1, 220 / longestEdge);
+                            const thumbW = Math.max(1, Math.round(origW * thumbScale));
+                            const thumbH = Math.max(1, Math.round(origH * thumbScale));
+                            const thumbCanvas = document.createElement('canvas');
+                            thumbCanvas.width = thumbW;
+                            thumbCanvas.height = thumbH;
+                            const thumbCtx = thumbCanvas.getContext('2d', { alpha: false });
+                            thumbCtx.drawImage(canvas, 0, 0, thumbW, thumbH);
+
+                            // Revoke source image URL immediately
+                            URL.revokeObjectURL(tempUrl);
+
+                            thumbCanvas.toBlob((thumbBlob) => {
+                                const thumbUrl = thumbBlob ? URL.createObjectURL(thumbBlob) : '';
+                                // Release thumbnail canvas memory
+                                thumbCanvas.width = 0;
+                                thumbCanvas.height = 0;
+
+                                canvas.toBlob((waBlob) => {
+                                    // Release main canvas memory immediately (prevents iOS/Android OOM)
+                                    canvas.width = 0;
+                                    canvas.height = 0;
+
+                                    if (!waBlob) {
+                                        resolve({
+                                            file: rawFile,
+                                            thumbUrl: thumbUrl || URL.createObjectURL(rawFile),
+                                            originalSize: rawFile.size,
+                                            compressedSize: rawFile.size
+                                        });
+                                        return;
+                                    }
+
+                                    const baseName = (rawFile.name || `prev_infra_${indexNumber}`)
+                                        .replace(/\.[^.]+$/, '')
+                                        .replace(/[^a-zA-Z0-9_-]/g, '_');
+                                    const compressedFile = new File([waBlob], `${baseName}_WA.jpg`, {
+                                        type: 'image/jpeg',
+                                        lastModified: Date.now()
+                                    });
+
+                                    resolve({
+                                        file: compressedFile,
+                                        thumbUrl: thumbUrl || URL.createObjectURL(compressedFile),
+                                        originalSize: rawFile.size,
+                                        compressedSize: compressedFile.size
+                                    });
+                                }, 'image/jpeg', preset.quality);
+                            }, 'image/jpeg', 0.65);
+                        } catch (err) {
+                            URL.revokeObjectURL(tempUrl);
+                            resolve({
+                                file: rawFile,
+                                thumbUrl: URL.createObjectURL(rawFile),
+                                originalSize: rawFile.size,
+                                compressedSize: rawFile.size
+                            });
+                        }
+                    };
+
+                    img.onerror = () => {
+                        URL.revokeObjectURL(tempUrl);
+                        // Fallback for non-standard formats (e.g., HEIC on unsupported browser)
+                        const normalized = rawFile.type
+                            ? rawFile
+                            : new File([rawFile], rawFile.name || `foto_${indexNumber}.jpg`, { type: 'image/jpeg' });
+                        resolve({
+                            file: normalized,
+                            thumbUrl: URL.createObjectURL(normalized),
+                            originalSize: rawFile.size,
+                            compressedSize: normalized.size
+                        });
+                    };
+
+                    img.src = tempUrl;
+                });
+            }
+
+            /**
+             * Share a specific array of compressed File objects to WhatsApp
+             */
+            function shareFilesBatchToWhatsApp(filesBatch, batchLabel = '') {
+                const reportText = generateReportText();
+                const isAndroid = /Android/i.test(navigator.userAgent);
+
+                // Copy report text synchronously first (no await before navigator.share)
+                copyTextToClipboardSync(reportText, false);
+
+                const multiPhotoWaHelper = document.getElementById('multiPhotoWaHelper');
+                if (multiPhotoWaHelper) {
+                    multiPhotoWaHelper.classList.add('ring-2', 'ring-blip-orange');
+                }
+
+                let canShareFilesAndText = false;
+                let canShareFilesOnly = false;
+
+                try {
+                    if (window.isSecureContext && typeof navigator.canShare === 'function') {
+                        canShareFilesAndText = navigator.canShare({ text: reportText, files: filesBatch });
+                        if (!canShareFilesAndText) {
+                            canShareFilesOnly = navigator.canShare({ files: filesBatch });
+                        }
+                    }
+                } catch (e) {
+                    canShareFilesAndText = false;
+                    canShareFilesOnly = false;
+                }
+
+                if (canShareFilesAndText) {
+                    if (isAndroid && filesBatch.length > 1) {
+                        pasteGuideModal.classList.remove('hidden');
+                        showToast(`${batchLabel ? batchLabel + ': ' : ''}Teks di-COPY! Tekan PASTE di caption WA.`, 5000);
+                    }
+
+                    navigator.share({
+                        text: reportText,
+                        files: filesBatch
+                    }).catch((err) => {
+                        if (err && err.name === 'AbortError') {
+                            pasteGuideModal.classList.add('hidden');
+                            showToast('Pengiriman dibatalkan.');
+                        } else {
+                            pasteGuideModal.classList.remove('hidden');
+                            showToast('Teks laporan sudah di-COPY! Tempel (Paste) di caption WhatsApp.', 5000);
+                            navigator.share({ files: filesBatch }).catch(() => {});
+                        }
+                    });
+                    return;
+                }
+
+                if (canShareFilesOnly) {
+                    pasteGuideModal.classList.remove('hidden');
+                    showToast(`${batchLabel ? batchLabel + ': ' : ''}Teks di-COPY! Tempel (Paste) di keterangan foto WA.`, 5500);
+                    navigator.share({
+                        files: filesBatch
+                    }).catch((err) => {
+                        pasteGuideModal.classList.add('hidden');
+                        if (err && err.name === 'AbortError') {
+                            showToast('Pengiriman dibatalkan.');
+                        }
+                    });
+                    return;
+                }
+
+                // Desktop / Unsupported Fallback: Download compressed WhatsApp photos & open WhatsApp
+                downloadCompressedFilesToDevice(filesBatch);
+                fallbackInstructionBanner.classList.remove('hidden');
+                showToast(`${filesBatch.length} foto terkompresi WA diunduh & teks di-COPY! Membuka WhatsApp...`, 4500);
+                setTimeout(() => {
+                    openWhatsAppWithText(reportText);
+                }, 400);
+            }
+
+            /**
+             * Render Batch Share Buttons when > 30 photos are attached
+             */
+            function renderBatchShareControls() {
+                const total = uploadedPhotos.length;
+                if (total <= WA_BATCH_LIMIT) {
+                    batchSharePanel.classList.add('hidden');
+                    batchButtonsGrid.innerHTML = '';
+                    return;
+                }
+
+                batchSharePanel.classList.remove('hidden');
+                batchButtonsGrid.innerHTML = '';
+
+                const totalBatches = Math.ceil(total / WA_BATCH_LIMIT);
+                for (let b = 0; b < totalBatches; b++) {
+                    const startIdx = b * WA_BATCH_LIMIT;
+                    const endIdx = Math.min(total, startIdx + WA_BATCH_LIMIT);
+                    const isSent = sentBatchIndices.has(b);
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = isSent
+                        ? 'flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/50 text-emerald-300 font-bold text-xs transition-all cursor-pointer'
+                        : 'flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blip-orange hover:bg-blip-orangeHover active:scale-[0.99] text-white font-extrabold text-xs shadow transition-all cursor-pointer';
+
+                    btn.innerHTML = `
+                        <span>${isSent ? '✓' : '📤'} Kirim Batch ${b + 1} (Foto ${startIdx + 1}–${endIdx})</span>
+                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/25">${endIdx - startIdx} foto</span>
+                    `;
+
+                    btn.addEventListener('click', () => {
+                        const sliceFiles = uploadedPhotos.slice(startIdx, endIdx).map(item => item.file);
+                        sentBatchIndices.add(b);
+                        renderBatchShareControls();
+                        shareFilesBatchToWhatsApp(sliceFiles, `Batch ${b + 1} (${startIdx + 1}–${endIdx})`);
+                    });
+
+                    batchButtonsGrid.appendChild(btn);
+                }
+            }
+
+            /**
+             * Render Compressed Photo Thumbnails Grid & Savings Stats
              */
             function renderPhotoWorkspace() {
-                revokePreviewUrls();
-                const count = uploadedFiles.length;
+                const count = uploadedPhotos.length;
 
                 if (count === 0) {
                     photoWorkspace.classList.add('hidden');
+                    batchSharePanel.classList.add('hidden');
                     fallbackInstructionBanner.classList.add('hidden');
                     btnSendTextWa.classList.add('hidden');
                     secondaryActionsGrid.className = 'grid grid-cols-1 gap-2.5';
@@ -813,45 +1113,65 @@
                     return;
                 }
 
+                // Compute total original vs WhatsApp compressed size
+                let totalOrigBytes = 0;
+                let totalCompBytes = 0;
+                uploadedPhotos.forEach(item => {
+                    totalOrigBytes += item.originalSize;
+                    totalCompBytes += item.compressedSize;
+                });
+                const savedPct = totalOrigBytes > 0
+                    ? Math.max(0, Math.round((1 - totalCompBytes / totalOrigBytes) * 100))
+                    : 0;
+
                 photoWorkspace.classList.remove('hidden');
                 btnSendTextWa.classList.remove('hidden');
                 secondaryActionsGrid.className = 'grid grid-cols-2 gap-2.5';
-                photoCountLabel.textContent = `${count} Foto Asli Terlampir`;
+                photoCountLabel.textContent = `${count} Foto Siap WA`;
+                compressionSummaryPill.textContent = `${formatFileSize(totalOrigBytes)} → ${formatFileSize(totalCompBytes)} (Hemat ${savedPct}%)`;
 
-                previewAttachmentTag.textContent = `${count} Foto Asli`;
+                previewAttachmentTag.textContent = `${count} Foto (${formatFileSize(totalCompBytes)})`;
                 previewAttachmentTag.className = 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-blip-orange/20 text-blip-orange border border-blip-orange/40';
 
-                btnPrimaryLabel.textContent = `Kirim ${count} Foto + Laporan ke WA`;
-                btnMobilePrimaryLabel.textContent = `Kirim ${count} Foto + WA`;
+                if (count > WA_BATCH_LIMIT) {
+                    btnPrimaryLabel.textContent = `Kirim Batch 1 (1–${WA_BATCH_LIMIT}) + Laporan ke WA`;
+                    btnMobilePrimaryLabel.textContent = `Batch 1 (1–${WA_BATCH_LIMIT}) + WA`;
+                } else {
+                    btnPrimaryLabel.textContent = `Kirim ${count} Foto + Laporan ke WA`;
+                    btnMobilePrimaryLabel.textContent = `Kirim ${count} Foto + WA`;
+                }
+
+                renderBatchShareControls();
 
                 photoGrid.innerHTML = '';
-                uploadedFiles.forEach((file, idx) => {
-                    const objUrl = URL.createObjectURL(file);
-                    previewObjectUrls.push(objUrl);
-
+                uploadedPhotos.forEach((item, idx) => {
                     const card = document.createElement('div');
                     card.className = 'relative rounded-xl overflow-hidden border border-blip-border bg-zinc-900 aspect-[4/3] group';
                     card.innerHTML = `
-                        <img src="${objUrl}" alt="Foto #${idx + 1}" class="btn-view-photo w-full h-full object-cover cursor-pointer">
+                        <img src="${item.thumbUrl}" loading="lazy" decoding="async" alt="Foto #${idx + 1}" class="btn-view-photo w-full h-full object-cover cursor-pointer">
                         <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"></div>
-                        <div class="absolute top-2 inset-x-2 flex items-center justify-between">
-                            <span class="px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono font-bold text-blip-orange border border-white/10">#${idx + 1}</span>
+                        <div class="absolute top-1.5 inset-x-1.5 flex items-center justify-between">
+                            <span class="px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-mono font-bold text-blip-orange border border-white/10">#${idx + 1}</span>
                             <button type="button" data-del-idx="${idx}" title="Hapus Foto"
-                                class="btn-del-photo w-7 h-7 rounded-lg bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow cursor-pointer">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                class="btn-del-photo w-6 h-6 rounded-lg bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow cursor-pointer">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                             </button>
                         </div>
-                        <div class="pointer-events-none absolute bottom-1.5 left-2 right-2 flex items-center justify-between text-[10px] font-mono text-zinc-200">
-                            <span class="truncate max-w-[65%]">${file.name}</span>
-                            <span class="text-zinc-400 shrink-0">${formatFileSize(file.size)}</span>
+                        <div class="pointer-events-none absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-[9px] font-mono text-zinc-200">
+                            <span class="text-emerald-400 font-bold">WA</span>
+                            <span class="text-zinc-300 shrink-0">${formatFileSize(item.compressedSize)}</span>
                         </div>
                     `;
                     photoGrid.appendChild(card);
 
-                    // Tap to view full image modal
+                    // Tap to view compressed WhatsApp-quality image in lightbox modal
                     card.querySelector('.btn-view-photo').addEventListener('click', () => {
-                        modalPhotoTitle.textContent = `Foto #${idx + 1} • ${file.name} (${formatFileSize(file.size)})`;
-                        modalFullImage.src = objUrl;
+                        if (activeLightboxUrl) {
+                            try { URL.revokeObjectURL(activeLightboxUrl); } catch (e) {}
+                        }
+                        activeLightboxUrl = URL.createObjectURL(item.file);
+                        modalPhotoTitle.textContent = `Foto #${idx + 1} • ${formatFileSize(item.originalSize)} → ${formatFileSize(item.compressedSize)} (Standar WA)`;
+                        modalFullImage.src = activeLightboxUrl;
                         imagePreviewModal.classList.remove('hidden');
                     });
                 });
@@ -860,7 +1180,11 @@
                     btn.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(btn.getAttribute('data-del-idx'), 10);
-                        uploadedFiles.splice(idx, 1);
+                        const removed = uploadedPhotos.splice(idx, 1)[0];
+                        if (removed && removed.thumbUrl) {
+                            try { URL.revokeObjectURL(removed.thumbUrl); } catch (err) {}
+                        }
+                        sentBatchIndices.clear();
                         renderPhotoWorkspace();
                         showToast('Foto dihapus.');
                     });
@@ -868,45 +1192,72 @@
             }
 
             /**
-             * Store Original Files Directly (100% As-Is, normalizing only empty MIME type)
+             * Process & Compress Multiple Selected Files Sequentially (Supports 40, 60, 100+ photos)
              */
-            function onFilesSelected(fileList) {
+            async function onFilesSelected(fileList) {
                 if (!fileList || fileList.length === 0) return;
-                let added = 0;
-
-                for (const file of Array.from(fileList)) {
-                    let normalizedFile = file;
-                    if (!file.type) {
-                        normalizedFile = new File([file], file.name || `foto_${Date.now()}.jpg`, {
-                            type: 'image/jpeg',
-                            lastModified: file.lastModified
-                        });
-                    }
-                    uploadedFiles.push(normalizedFile);
-                    added++;
+                if (isCompressing) {
+                    showToast('Sedang memproses foto sebelumnya, harap tunggu...');
+                    return;
                 }
 
+                const filesArray = Array.from(fileList);
+                const totalToProcess = filesArray.length;
+                isCompressing = true;
+
+                compressionProgressBox.classList.remove('hidden');
+                compressionProgressLabel.textContent = 'Mengompresi foto standar WhatsApp...';
+                compressionProgressCount.textContent = `0 / ${totalToProcess}`;
+                compressionProgressBar.style.width = '0%';
+
+                let addedCount = 0;
+                for (let i = 0; i < totalToProcess; i++) {
+                    const rawFile = filesArray[i];
+                    const itemNumber = uploadedPhotos.length + 1;
+
+                    const compressedItem = await compressImageForWhatsApp(rawFile, itemNumber);
+                    uploadedPhotos.push(compressedItem);
+                    addedCount++;
+
+                    const pct = Math.round(((i + 1) / totalToProcess) * 100);
+                    compressionProgressCount.textContent = `${i + 1} / ${totalToProcess}`;
+                    compressionProgressBar.style.width = `${pct}%`;
+
+                    // Yield every 4 photos so mobile UI stays responsive & smooth
+                    if ((i + 1) % 4 === 0) {
+                        await new Promise(r => setTimeout(r, 15));
+                    }
+                }
+
+                sentBatchIndices.clear();
+                isCompressing = false;
+                compressionProgressBox.classList.add('hidden');
                 renderPhotoWorkspace();
-                if (added > 0) {
-                    showToast(`${added} foto asli ditambahkan!`);
+
+                if (addedCount > 0) {
+                    if (uploadedPhotos.length > WA_BATCH_LIMIT) {
+                        showToast(`${addedCount} foto dikompresi! Total ${uploadedPhotos.length} foto siap dikirim per batch 30 foto.`, 4200);
+                    } else {
+                        showToast(`${addedCount} foto berhasil dikompresi sesuai standar WhatsApp!`);
+                    }
                 }
             }
 
             /**
-             * Trigger direct browser download for original File array (Desktop fallback)
+             * Trigger direct browser download for compressed File array (Desktop fallback)
              */
-            function downloadOriginalFilesToDevice(files) {
+            function downloadCompressedFilesToDevice(files) {
                 files.forEach((file, idx) => {
                     setTimeout(() => {
                         const url = URL.createObjectURL(file);
                         const a = document.createElement('a');
                         a.href = url;
-                        a.download = file.name || `foto_preventive_${idx + 1}.jpg`;
+                        a.download = file.name || `foto_preventive_WA_${idx + 1}.jpg`;
                         document.body.appendChild(a);
                         a.click();
                         document.body.removeChild(a);
                         setTimeout(() => URL.revokeObjectURL(url), 1500);
-                    }, idx * 250);
+                    }, idx * 200);
                 });
             }
 
@@ -938,86 +1289,52 @@
              * Synchronous user-gesture execution (NO await before navigator.share!)
              */
             function handlePrimaryShareToWhatsApp() {
+                if (isCompressing) {
+                    showToast('Tunggu proses kompresi foto selesai...');
+                    return;
+                }
+
                 const reportText = generateReportText();
-                const isAndroid = /Android/i.test(navigator.userAgent);
 
-                // 1. Copy report text synchronously first (no await!)
-                copyTextToClipboardSync(reportText, false);
-
-                // 2. If no photos attached, open WhatsApp directly with pre-filled report text
-                if (uploadedFiles.length === 0) {
+                // 1. If no photos attached, copy text and open WhatsApp directly
+                if (uploadedPhotos.length === 0) {
+                    copyTextToClipboardSync(reportText, false);
                     showToast('Membuka WhatsApp dengan teks laporan...');
                     openWhatsAppWithText(reportText);
                     return;
                 }
 
-                // Highlight Step-2 helper box in workspace for easy follow-up after returning from WA
-                const multiPhotoWaHelper = document.getElementById('multiPhotoWaHelper');
-                if (multiPhotoWaHelper) {
-                    multiPhotoWaHelper.classList.add('ring-2', 'ring-blip-orange');
-                }
-
-                // 3. Photos attached -> Call navigator.share SYNCHRONOUSLY inside click handler
-                let canShareFilesAndText = false;
-                let canShareFilesOnly = false;
-
-                try {
-                    if (window.isSecureContext && typeof navigator.canShare === 'function') {
-                        canShareFilesAndText = navigator.canShare({ text: reportText, files: uploadedFiles });
-                        if (!canShareFilesAndText) {
-                            canShareFilesOnly = navigator.canShare({ files: uploadedFiles });
-                        }
-                    }
-                } catch (e) {
-                    canShareFilesAndText = false;
-                    canShareFilesOnly = false;
-                }
-
-                if (canShareFilesAndText) {
-                    // Android WhatsApp ignores EXTRA_TEXT when sending >1 file via ACTION_SEND_MULTIPLE
-                    if (isAndroid && uploadedFiles.length > 1) {
-                        pasteGuideModal.classList.remove('hidden');
-                        showToast('Teks laporan di-COPY! Tekan PASTE di caption WhatsApp.', 5000);
-                    }
-
-                    navigator.share({
-                        text: reportText,
-                        files: uploadedFiles
-                    }).catch((err) => {
-                        if (err && err.name === 'AbortError') {
-                            pasteGuideModal.classList.add('hidden');
-                            showToast('Pengiriman dibatalkan.');
-                        } else {
-                            pasteGuideModal.classList.remove('hidden');
-                            showToast('Teks laporan sudah di-COPY ke clipboard! Tempel (Paste) di caption WhatsApp.', 5000);
-                            navigator.share({ files: uploadedFiles }).catch(() => {});
-                        }
-                    });
+                // 2. If > 30 photos, send Batch 1 (1..30) automatically so WhatsApp doesn't reject >30 files
+                if (uploadedPhotos.length > WA_BATCH_LIMIT) {
+                    const batch1Files = uploadedPhotos.slice(0, WA_BATCH_LIMIT).map(item => item.file);
+                    sentBatchIndices.add(0);
+                    renderBatchShareControls();
+                    shareFilesBatchToWhatsApp(batch1Files, `Batch 1 (1–${WA_BATCH_LIMIT})`);
                     return;
                 }
 
-                if (canShareFilesOnly) {
-                    pasteGuideModal.classList.remove('hidden');
-                    showToast('Teks laporan sudah di-COPY ke clipboard! Tempel (Paste) di keterangan foto WhatsApp.', 5500);
-                    navigator.share({
-                        files: uploadedFiles
-                    }).catch((err) => {
-                        pasteGuideModal.classList.add('hidden');
-                        if (err && err.name === 'AbortError') {
-                            showToast('Pengiriman dibatalkan.');
-                        }
-                    });
-                    return;
-                }
-
-                // 4. Desktop / Unsupported Fallback: Download original photos as-is, copy text, open WhatsApp
-                downloadOriginalFilesToDevice(uploadedFiles);
-                fallbackInstructionBanner.classList.remove('hidden');
-                showToast('Foto asli otomatis diunduh & teks laporan di-COPY! Membuka WhatsApp...', 4500);
-                setTimeout(() => {
-                    openWhatsAppWithText(reportText);
-                }, 400);
+                // 3. <= 30 photos: share all compressed photos together
+                const allFiles = uploadedPhotos.map(item => item.file);
+                shareFilesBatchToWhatsApp(allFiles);
             }
+
+            // Event Listeners: WhatsApp Compression Preset Switcher
+            document.querySelectorAll('.wa-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const preset = btn.getAttribute('data-wa-preset');
+                    if (!preset || !WA_COMPRESSION_PRESETS[preset]) return;
+                    activePresetKey = preset;
+
+                    document.querySelectorAll('.wa-preset-btn').forEach(b => {
+                        const isActive = b.getAttribute('data-wa-preset') === preset;
+                        b.className = isActive
+                            ? 'wa-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold border bg-blip-orange text-white border-blip-orange transition-all cursor-pointer'
+                            : 'wa-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold border bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-zinc-200 transition-all cursor-pointer';
+                    });
+
+                    showToast(`Mode kompresi diatur ke ${WA_COMPRESSION_PRESETS[preset].label}.`);
+                });
+            });
 
             // Event Listeners: Real-time Input Updates
             [inputSegmen, inputKabel, inputTiang, inputOdc, inputJb, inputSlack, inputOdp, inputStatus, inputKet].forEach(el => {
@@ -1124,7 +1441,7 @@
                     inputOdp.value = '0';
                     inputStatus.value = 'OK';
                     inputKet.value = '';
-                    uploadedFiles = [];
+                    clearAllPhotosState();
                     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
                     renderPhotoWorkspace();
                     updatePreview();
@@ -1155,7 +1472,7 @@
             const btnClearAllPhotos = document.getElementById('btnClearAllPhotos');
             if (btnClearAllPhotos) {
                 btnClearAllPhotos.addEventListener('click', () => {
-                    uploadedFiles = [];
+                    clearAllPhotosState();
                     renderPhotoWorkspace();
                     showToast('Semua foto dihapus.');
                 });
@@ -1229,14 +1546,18 @@
             // Modal Close Handlers
             const btnCloseImageModal = document.getElementById('btnCloseImageModal');
             if (btnCloseImageModal && imagePreviewModal) {
-                btnCloseImageModal.addEventListener('click', () => {
+                const closeLightbox = () => {
                     imagePreviewModal.classList.add('hidden');
                     modalFullImage.src = '';
-                });
+                    if (activeLightboxUrl) {
+                        try { URL.revokeObjectURL(activeLightboxUrl); } catch (e) {}
+                        activeLightboxUrl = null;
+                    }
+                };
+                btnCloseImageModal.addEventListener('click', closeLightbox);
                 imagePreviewModal.addEventListener('click', (e) => {
                     if (e.target === imagePreviewModal) {
-                        imagePreviewModal.classList.add('hidden');
-                        modalFullImage.src = '';
+                        closeLightbox();
                     }
                 });
             }
