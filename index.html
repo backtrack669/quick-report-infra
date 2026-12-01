@@ -6,30 +6,23 @@
     <title>Report Preventive Infra - BLIP Integrator Provider</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
                     },
                     colors: {
                         blip: {
                             orange: '#FB5F08',
                             orangeHover: '#e05000',
-                            orangeGlow: 'rgba(251, 95, 8, 0.25)',
                             dark: '#09090B',
-                            card: '#121216',
+                            card: '#121215',
                             input: '#18181B',
-                            border: '#27272A'
+                            border: '#1E1E24'
                         }
                     }
                 }
@@ -37,15 +30,16 @@
         }
     </script>
     <style>
-        /* Technical grid background */
+        /* Technical network-grid dark background */
         body {
             background-color: #09090B;
             background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 28px 28px;
+                linear-gradient(to right, rgba(251, 95, 8, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(251, 95, 8, 0.04) 1px, transparent 1px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
         }
-        /* Custom scrollbar & clean number input */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -60,7 +54,6 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #FB5F08;
         }
-        /* Hide scrollbar for horizontal chips */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -68,7 +61,6 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Hide native number spinners */
         input[type=number]::-webkit-inner-spin-button, 
         input[type=number]::-webkit-outer-spin-button { 
             -webkit-appearance: none; 
@@ -77,7 +69,6 @@
         input[type=number] {
             -moz-appearance: textfield;
         }
-        /* Subtle glowing accent border on focus */
         .blip-focus:focus-within {
             border-color: #FB5F08;
             box-shadow: 0 0 0 3px rgba(251, 95, 8, 0.18);
@@ -86,16 +77,18 @@
 </head>
 <body class="bg-blip-dark text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-blip-orange selection:text-white">
 
-    <!-- Top Accent Bar -->
-    <div class="h-1.5 w-full bg-gradient-to-r from-orange-600 via-blip-orange to-amber-500"></div>
+    <!-- Top PT BLIP Accent Line -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-orange-700 via-blip-orange to-amber-500"></div>
 
     <!-- Header -->
     <header class="sticky top-0 z-30 bg-blip-dark/90 backdrop-blur-md border-b border-blip-border">
         <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <!-- Brand Badge -->
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blip-orange to-orange-700 flex items-center justify-center shadow-lg shadow-blip-orange/20 shrink-0">
-                    <i data-lucide="radio-tower" class="w-6 h-6 text-white"></i>
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blip-orange to-orange-700 flex items-center justify-center shadow-lg shadow-blip-orange/25 shrink-0">
+                    <!-- Inline SVG Tower Icon -->
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/><path d="M12 14v8"/><path d="M9 22h6"/>
+                    </svg>
                 </div>
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
@@ -104,12 +97,9 @@
                             PT BLIP
                         </span>
                     </div>
-                    <div class="flex items-center gap-2 text-[11px] sm:text-xs text-zinc-400 font-medium mt-0.5">
+                    <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-zinc-400 font-medium mt-0.5">
                         <span class="hidden sm:inline">Integrator Provider &bull;</span>
-                        <span id="liveDateTime" class="font-mono text-zinc-300 flex items-center gap-1">
-                            <i data-lucide="clock" class="w-3 h-3 text-blip-orange"></i>
-                            <span>Memuat waktu...</span>
-                        </span>
+                        <span id="liveDateTime" class="font-mono text-zinc-300">Memuat waktu WITA...</span>
                     </div>
                 </div>
             </div>
@@ -117,40 +107,45 @@
             <!-- Reset Button -->
             <button type="button" id="btnReset" title="Reset Form & Foto"
                 class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blip-input hover:bg-zinc-800 active:scale-95 text-zinc-300 hover:text-white border border-blip-border transition-all text-xs font-semibold cursor-pointer shrink-0">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-blip-orange"></i>
+                <svg class="w-3.5 h-3.5 text-blip-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                </svg>
                 <span>Reset</span>
             </button>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-5 pb-28 sm:pb-12">
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-5 pb-32 sm:pb-12">
 
-        <!-- Form Card -->
+        <!-- SECTION 1: DATA INSPEKSI INFRASTRUKTUR -->
         <section class="bg-blip-card border border-blip-border rounded-2xl p-4 sm:p-6 shadow-xl space-y-6">
             <div class="flex items-center justify-between border-b border-blip-border pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-blip-orange animate-pulse"></span>
-                    <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">Data Inspeksi Infrastruktur</h2>
+                    <span class="w-2.5 h-2.5 rounded-full bg-blip-orange animate-pulse"></span>
+                    <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">Data Inspeksi Lapangan</h2>
                 </div>
-                <span id="autoSaveBadge" class="text-[11px] text-zinc-500 flex items-center gap-1">
-                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i> Tersimpan lokal
+                <span class="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Auto-Save
                 </span>
             </div>
 
-            <!-- 1. SEGMEN -->
+            <!-- SEGMEN -->
             <div class="space-y-2">
                 <div class="flex items-center justify-between">
                     <label for="inputSegmen" class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
                         SEGMEN / RUAS JALUR <span class="text-blip-orange">*</span>
                     </label>
-                    <button type="button" id="btnFillSample" class="text-[11px] text-blip-orange hover:underline font-medium cursor-pointer">
-                        Contoh Default
+                    <button type="button" id="btnFillSample" class="text-[11px] text-blip-orange hover:underline font-semibold cursor-pointer">
+                        Isi Contoh Default
                     </button>
                 </div>
                 <div class="relative blip-focus rounded-xl border border-blip-border bg-blip-input transition-all">
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                        <i data-lucide="map-pin" class="w-4 h-4 text-blip-orange"></i>
+                        <svg class="w-4 h-4 text-blip-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                        </svg>
                     </div>
                     <input type="text" id="inputSegmen"
                         value="Infra Jl. Lingkar Selatan(Dr Sudjono)"
@@ -158,378 +153,318 @@
                         class="w-full bg-transparent pl-10 pr-10 py-3 text-sm sm:text-base text-white placeholder-zinc-500 focus:outline-none rounded-xl font-medium">
                     <button type="button" id="btnClearSegmen" title="Hapus teks segmen"
                         class="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-500 hover:text-zinc-300 cursor-pointer">
-                        <i data-lucide="x" class="w-4 h-4"></i>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                     </button>
                 </div>
-                <!-- Horizontal Scrollable Quick-Select Preset Chips -->
+                <!-- Preset Chips -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 pb-0.5">
-                    <button type="button" data-preset="Infra Jl. Lingkar Selatan(Dr Sudjono)"
-                        class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">
-                        Infra Jl. Lingkar Selatan(Dr Sudjono)
-                    </button>
-                    <button type="button" data-preset="Jalur Pemenang–Tanjung"
-                        class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">
-                        Jalur Pemenang–Tanjung
-                    </button>
-                    <button type="button" data-preset="BSC Pemenang"
-                        class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">
-                        BSC Pemenang
-                    </button>
-                    <button type="button" data-preset="BSC Praya"
-                        class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">
-                        BSC Praya
-                    </button>
-                    <button type="button" data-preset="BTS Kuta"
-                        class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">
-                        BTS Kuta
-                    </button>
-                    <button type="button" data-preset="BTS Trawangan"
-                        class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">
-                        BTS Trawangan
-                    </button>
+                    <button type="button" data-preset="Infra Jl. Lingkar Selatan(Dr Sudjono)" class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">Infra Jl. Lingkar Selatan(Dr Sudjono)</button>
+                    <button type="button" data-preset="Jalur Pemenang - Tanjung" class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">Jalur Pemenang - Tanjung</button>
+                    <button type="button" data-preset="BSC Pemenang" class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">BSC Pemenang</button>
+                    <button type="button" data-preset="BSC Praya" class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">BSC Praya</button>
+                    <button type="button" data-preset="BTS Kuta" class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">BTS Kuta</button>
+                    <button type="button" data-preset="BTS Trawangan" class="preset-chip shrink-0 text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 hover:border-blip-orange/40 transition-colors cursor-pointer">BTS Trawangan</button>
                 </div>
             </div>
 
-            <!-- 2. KABEL (WITH CORE QUICK-PICK CHIPS) -->
-            <div class="space-y-2.5">
-                <div class="flex items-center justify-between">
-                    <label for="inputKabel" class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
-                        <i data-lucide="cable" class="w-4 h-4 text-blip-orange"></i> KABEL (CORE)
-                    </label>
-                    <span class="text-[10px] font-mono text-zinc-500">PILIH CEPAT CORE</span>
-                </div>
-                <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <button type="button" data-target="inputKabel" data-step="-1"
-                            class="stepper-btn w-12 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">
-                            −
-                        </button>
-                        <input type="number" inputmode="numeric" id="inputKabel" value="96" min="0"
-                            class="w-full text-center bg-transparent text-2xl font-extrabold text-white focus:outline-none font-mono">
-                        <button type="button" data-target="inputKabel" data-step="1"
-                            class="stepper-btn w-12 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">
-                            +
-                        </button>
-                    </div>
-                    <!-- Quick-pick core count chips -->
-                    <div class="grid grid-cols-6 gap-1.5 pt-1 border-t border-zinc-800/80">
-                        <button type="button" data-core="6" class="core-chip py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 transition-colors cursor-pointer">6</button>
-                        <button type="button" data-core="12" class="core-chip py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 transition-colors cursor-pointer">12</button>
-                        <button type="button" data-core="24" class="core-chip py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 transition-colors cursor-pointer">24</button>
-                        <button type="button" data-core="48" class="core-chip py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 transition-colors cursor-pointer">48</button>
-                        <button type="button" data-core="96" class="core-chip py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 transition-colors cursor-pointer">96</button>
-                        <button type="button" data-core="144" class="core-chip py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-900 hover:bg-blip-orange/20 text-zinc-300 hover:text-blip-orange border border-zinc-800 transition-colors cursor-pointer">144</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. INFRASTRUCTURE COUNTERS (2-COLUMN GRID ON MOBILE) -->
+            <!-- NUMERIC STEPPERS: KABEL, TIANG, ODC, JB, SLACK, ODP -->
             <div class="space-y-2.5">
                 <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
-                    JUMLAH ASET INFRASTRUKTUR
+                    PARAMETER ASET INFRASTRUKTUR
                 </label>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    
-                    <!-- TIANG -->
-                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                    <!-- KABEL -->
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all col-span-2 sm:col-span-1">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                                <i data-lucide="utility-pole" class="w-3.5 h-3.5 text-blip-orange"></i> TIANG
-                            </span>
-                            <span class="text-[10px] text-zinc-500 font-mono">BTG</span>
+                            <span class="text-xs font-bold text-zinc-200">KABEL</span>
+                            <span class="text-[10px] text-blip-orange font-mono font-bold">CORE</span>
                         </div>
                         <div class="flex items-center justify-between gap-1">
-                            <button type="button" data-target="inputTiang" data-step="-1"
-                                class="stepper-btn w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                −
-                            </button>
-                            <input type="number" inputmode="numeric" id="inputTiang" value="15" min="0"
-                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
-                            <button type="button" data-target="inputTiang" data-step="1"
-                                class="stepper-btn w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                +
-                            </button>
+                            <button type="button" data-target="inputKabel" data-step="-1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">−</button>
+                            <input type="number" inputmode="numeric" id="inputKabel" value="96" min="0" class="w-full text-center bg-transparent text-xl font-extrabold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputKabel" data-step="1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">+</button>
+                        </div>
+                        <!-- Quick Core Chips -->
+                        <div class="grid grid-cols-6 gap-1 mt-2.5 pt-2 border-t border-zinc-800/80">
+                            <button type="button" data-core="6" class="core-chip py-1 rounded bg-zinc-900 hover:bg-blip-orange/25 text-zinc-300 hover:text-blip-orange text-[10px] font-mono font-bold border border-zinc-800 transition-colors cursor-pointer">6</button>
+                            <button type="button" data-core="12" class="core-chip py-1 rounded bg-zinc-900 hover:bg-blip-orange/25 text-zinc-300 hover:text-blip-orange text-[10px] font-mono font-bold border border-zinc-800 transition-colors cursor-pointer">12</button>
+                            <button type="button" data-core="24" class="core-chip py-1 rounded bg-zinc-900 hover:bg-blip-orange/25 text-zinc-300 hover:text-blip-orange text-[10px] font-mono font-bold border border-zinc-800 transition-colors cursor-pointer">24</button>
+                            <button type="button" data-core="48" class="core-chip py-1 rounded bg-zinc-900 hover:bg-blip-orange/25 text-zinc-300 hover:text-blip-orange text-[10px] font-mono font-bold border border-zinc-800 transition-colors cursor-pointer">48</button>
+                            <button type="button" data-core="96" class="core-chip py-1 rounded bg-zinc-900 hover:bg-blip-orange/25 text-zinc-300 hover:text-blip-orange text-[10px] font-mono font-bold border border-zinc-800 transition-colors cursor-pointer">96</button>
+                            <button type="button" data-core="144" class="core-chip py-1 rounded bg-zinc-900 hover:bg-blip-orange/25 text-zinc-300 hover:text-blip-orange text-[10px] font-mono font-bold border border-zinc-800 transition-colors cursor-pointer">144</button>
+                        </div>
+                    </div>
+
+                    <!-- TIANG -->
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-zinc-200">TIANG</span>
+                            <span class="text-[10px] text-zinc-500 font-mono">BATANG</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            <button type="button" data-target="inputTiang" data-step="-1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">−</button>
+                            <input type="number" inputmode="numeric" id="inputTiang" value="15" min="0" class="w-full text-center bg-transparent text-xl font-extrabold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputTiang" data-step="1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">+</button>
                         </div>
                     </div>
 
                     <!-- ODC -->
-                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                                <i data-lucide="server" class="w-3.5 h-3.5 text-blip-orange"></i> ODC
-                            </span>
+                            <span class="text-xs font-bold text-zinc-200">ODC</span>
                             <span class="text-[10px] text-zinc-500 font-mono">UNIT</span>
                         </div>
                         <div class="flex items-center justify-between gap-1">
-                            <button type="button" data-target="inputOdc" data-step="-1"
-                                class="stepper-btn w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                −
-                            </button>
-                            <input type="number" inputmode="numeric" id="inputOdc" value="1" min="0"
-                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
-                            <button type="button" data-target="inputOdc" data-step="1"
-                                class="stepper-btn w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                +
-                            </button>
+                            <button type="button" data-target="inputOdc" data-step="-1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">−</button>
+                            <input type="number" inputmode="numeric" id="inputOdc" value="1" min="0" class="w-full text-center bg-transparent text-xl font-extrabold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputOdc" data-step="1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">+</button>
                         </div>
                     </div>
 
                     <!-- JB -->
-                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                                <i data-lucide="box" class="w-3.5 h-3.5 text-blip-orange"></i> JB
-                            </span>
+                            <span class="text-xs font-bold text-zinc-200">JB</span>
                             <span class="text-[10px] text-zinc-500 font-mono">BOX</span>
                         </div>
                         <div class="flex items-center justify-between gap-1">
-                            <button type="button" data-target="inputJb" data-step="-1"
-                                class="stepper-btn w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                −
-                            </button>
-                            <input type="number" inputmode="numeric" id="inputJb" value="2" min="0"
-                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
-                            <button type="button" data-target="inputJb" data-step="1"
-                                class="stepper-btn w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                +
-                            </button>
+                            <button type="button" data-target="inputJb" data-step="-1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">−</button>
+                            <input type="number" inputmode="numeric" id="inputJb" value="2" min="0" class="w-full text-center bg-transparent text-xl font-extrabold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputJb" data-step="1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">+</button>
                         </div>
                     </div>
 
                     <!-- SLACK -->
-                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blip-orange"></i> SLACK
-                            </span>
+                            <span class="text-xs font-bold text-zinc-200">SLACK</span>
                             <span class="text-[10px] text-zinc-500 font-mono">COIL</span>
                         </div>
                         <div class="flex items-center justify-between gap-1">
-                            <button type="button" data-target="inputSlack" data-step="-1"
-                                class="stepper-btn w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                −
-                            </button>
-                            <input type="number" inputmode="numeric" id="inputSlack" value="9" min="0"
-                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
-                            <button type="button" data-target="inputSlack" data-step="1"
-                                class="stepper-btn w-10 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                +
-                            </button>
+                            <button type="button" data-target="inputSlack" data-step="-1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">−</button>
+                            <input type="number" inputmode="numeric" id="inputSlack" value="9" min="0" class="w-full text-center bg-transparent text-xl font-extrabold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputSlack" data-step="1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">+</button>
                         </div>
                     </div>
 
                     <!-- ODP -->
-                    <div class="col-span-2 sm:col-span-2 bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all">
+                    <div class="bg-blip-input border border-blip-border rounded-xl p-3 blip-focus transition-all flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                                <i data-lucide="network" class="w-3.5 h-3.5 text-blip-orange"></i> ODP
-                            </span>
+                            <span class="text-xs font-bold text-zinc-200">ODP</span>
                             <span class="text-[10px] text-zinc-500 font-mono">UNIT</span>
                         </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <button type="button" data-target="inputOdp" data-step="-1"
-                                class="stepper-btn w-11 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                −
-                            </button>
-                            <input type="number" inputmode="numeric" id="inputOdp" value="2" min="0"
-                                class="w-full text-center bg-transparent text-lg font-bold text-white focus:outline-none font-mono">
-                            <button type="button" data-target="inputOdp" data-step="1"
-                                class="stepper-btn w-11 h-10 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-200 flex items-center justify-center font-bold text-lg select-none transition-colors cursor-pointer">
-                                +
-                            </button>
+                        <div class="flex items-center justify-between gap-1">
+                            <button type="button" data-target="inputOdp" data-step="-1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">−</button>
+                            <input type="number" inputmode="numeric" id="inputOdp" value="2" min="0" class="w-full text-center bg-transparent text-xl font-extrabold text-white focus:outline-none font-mono">
+                            <button type="button" data-target="inputOdp" data-step="1" class="stepper-btn w-11 h-11 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:bg-blip-orange active:text-white text-zinc-100 flex items-center justify-center font-bold text-xl select-none transition-colors cursor-pointer">+</button>
                         </div>
                     </div>
-
                 </div>
             </div>
 
-            <!-- 4. STATUS & 5. KETERANGAN -->
+            <!-- STATUS & KET -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <!-- STATUS -->
                 <div class="space-y-2.5">
                     <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
                         STATUS HASIL PENGECEKAN
                     </label>
-                    <!-- Touch-friendly pill selector buttons -->
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" data-status="OK"
-                            class="status-pill py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer">
-                            OK
-                        </button>
-                        <button type="button" data-status="NOT OK"
-                            class="status-pill py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer">
-                            NOT OK
-                        </button>
-                        <button type="button" data-status="TEMUAN"
-                            class="status-pill py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer">
-                            TEMUAN
-                        </button>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" data-status="OK" class="status-pill py-2.5 px-1.5 rounded-xl text-[11px] font-extrabold border transition-all cursor-pointer">OK</button>
+                        <button type="button" data-status="NOT OK" class="status-pill py-2.5 px-1.5 rounded-xl text-[11px] font-extrabold border transition-all cursor-pointer">NOT OK</button>
+                        <button type="button" data-status="PERLU PERBAIKAN" class="status-pill py-2.5 px-1.5 rounded-xl text-[10px] leading-tight font-extrabold border transition-all cursor-pointer">PERLU PERBAIKAN</button>
                     </div>
-                    <!-- Custom Status Text Input -->
                     <div class="relative blip-focus rounded-xl border border-blip-border bg-blip-input transition-all">
-                        <input type="text" id="inputStatus" value="OK"
-                            placeholder="Atau ketik status kustom..."
+                        <input type="text" id="inputStatus" value="OK" placeholder="Atau ketik status kustom..."
                             class="w-full bg-transparent px-3.5 py-2.5 text-sm font-bold text-emerald-400 placeholder-zinc-500 focus:outline-none rounded-xl uppercase">
                     </div>
                 </div>
 
-                <!-- KET (Keterangan) -->
+                <!-- KET -->
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between">
                         <label for="inputKet" class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
                             KET (KETERANGAN)
                         </label>
-                        <span class="text-[11px] text-zinc-500">Kosong = otomatis "-"</span>
+                        <span class="text-[11px] text-zinc-500">Kosong = KET :-</span>
                     </div>
-                    <div class="blip-focus rounded-xl border border-blip-border bg-blip-input transition-all">
-                        <textarea id="inputKet" rows="3" placeholder="Kosongkan untuk '-'"
-                            class="w-full bg-transparent px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none rounded-xl resize-none"></textarea>
+                    <div class="relative blip-focus rounded-xl border border-blip-border bg-blip-input transition-all">
+                        <input type="text" id="inputKet" placeholder="Kosongkan untuk '-' atau isi catatan..."
+                            class="w-full bg-transparent pl-3.5 pr-9 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none rounded-xl">
+                        <button type="button" id="btnClearKet" title="Hapus keterangan"
+                            class="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-500 hover:text-zinc-300 cursor-pointer">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- NEW FEATURE: DOKUMENTASI FOTO PREVENTIVE -->
+        <!-- SECTION 2: DOKUMENTASI FOTO PREVENTIVE (APA ADANYA / ORIGINAL) -->
         <section class="bg-blip-card border border-blip-border rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
-            <div class="flex items-center justify-between border-b border-blip-border pb-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap border-b border-blip-border pb-3">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="camera" class="w-4 h-4 text-blip-orange"></i>
-                    <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">DOKUMENTASI FOTO PREVENTIVE</h2>
+                    <svg class="w-4 h-4 text-blip-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
+                    </svg>
+                    <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">Foto Hasil Preventive (Asli)</h2>
                 </div>
-                <span id="photoSectionBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800">
-                    0 Foto
+                <span id="envModeBadge" class="text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800">
+                    Kirim Foto Apa Adanya
                 </span>
             </div>
+
+            <p class="text-xs text-zinc-400 leading-relaxed">
+                Foto dikirim <strong class="text-zinc-200">100% asli apa adanya</strong> (tidak digabung menjadi kolase dan tidak diubah) langsung bersama teks laporan ke WhatsApp.
+            </p>
 
             <!-- Hidden File Inputs -->
             <input type="file" id="inputCamera" accept="image/*" capture="environment" class="hidden">
             <input type="file" id="inputGallery" accept="image/*" multiple class="hidden">
 
-            <!-- Two Large Touch-Friendly Capture/Upload Buttons -->
+            <!-- Capture & Gallery Buttons -->
             <div class="grid grid-cols-2 gap-3">
                 <button type="button" id="btnTriggerCamera"
-                    class="flex flex-col sm:flex-row items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-blip-input hover:bg-zinc-800 active:scale-[0.98] border border-blip-border hover:border-blip-orange/60 text-zinc-100 font-bold text-xs sm:text-sm transition-all cursor-pointer group">
-                    <div class="w-9 h-9 rounded-lg bg-blip-orange/15 group-hover:bg-blip-orange text-blip-orange group-hover:text-white flex items-center justify-center transition-colors">
-                        <i data-lucide="camera" class="w-5 h-5"></i>
+                    class="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl bg-blip-input hover:bg-zinc-800 active:scale-[0.98] border border-blip-border hover:border-blip-orange/60 text-zinc-100 font-bold text-xs sm:text-sm transition-all cursor-pointer group">
+                    <div class="w-8 h-8 rounded-lg bg-blip-orange/15 group-hover:bg-blip-orange text-blip-orange group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
                     </div>
                     <span>Kamera</span>
                 </button>
 
                 <button type="button" id="btnTriggerGallery"
-                    class="flex flex-col sm:flex-row items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-blip-input hover:bg-zinc-800 active:scale-[0.98] border border-blip-border hover:border-blip-orange/60 text-zinc-100 font-bold text-xs sm:text-sm transition-all cursor-pointer group">
-                    <div class="w-9 h-9 rounded-lg bg-blip-orange/15 group-hover:bg-blip-orange text-blip-orange group-hover:text-white flex items-center justify-center transition-colors">
-                        <i data-lucide="images" class="w-5 h-5"></i>
+                    class="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl bg-blip-input hover:bg-zinc-800 active:scale-[0.98] border border-blip-border hover:border-blip-orange/60 text-zinc-100 font-bold text-xs sm:text-sm transition-all cursor-pointer group">
+                    <div class="w-8 h-8 rounded-lg bg-blip-orange/15 group-hover:bg-blip-orange text-blip-orange group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
                     </div>
                     <span>Galeri</span>
                 </button>
             </div>
 
-            <!-- Optional Watermark Toggle Switch -->
-            <div class="flex items-center justify-between p-3 rounded-xl bg-blip-input/70 border border-blip-border">
-                <div class="pr-3">
-                    <div class="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
-                        <i data-lucide="stamp" class="w-3.5 h-3.5 text-blip-orange"></i>
-                        <span>Watermark Info Segmen & Waktu</span>
-                    </div>
-                    <p class="text-[11px] text-zinc-400 mt-0.5">Tempel label Segmen, Status & Waktu pada foto saat dikirim/disimpan.</p>
-                </div>
-                <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" id="toggleWatermark" class="sr-only peer">
-                    <div class="w-11 h-6 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blip-orange"></div>
-                </label>
-            </div>
-
-            <!-- Thumbnail Preview Grid (Shown when photos exist) -->
-            <div id="photoGalleryContainer" class="hidden space-y-3 pt-1">
+            <!-- Photo Thumbnails Container -->
+            <div id="photoWorkspace" class="hidden space-y-3 pt-2 border-t border-blip-border/70">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-zinc-400">Preview Lampiran Foto (Max 1600px terkompresi)</span>
-                    <button type="button" id="btnClearAllPhotos" class="text-[11px] text-rose-400 hover:underline font-semibold cursor-pointer">
-                        Hapus Semua
+                    <span id="photoCountLabel" class="text-xs font-bold text-zinc-300">0 Foto Terlampir</span>
+                    <button type="button" id="btnClearAllPhotos" class="text-xs text-rose-400 hover:underline font-semibold cursor-pointer">
+                        Hapus Semua Foto
                     </button>
                 </div>
 
-                <div id="photoGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <!-- Dynamic photo thumbnails injected here -->
-                </div>
+                <!-- Individual Original Thumbnails Grid -->
+                <div id="photoGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
             </div>
         </section>
 
-        <!-- Desktop Guidance Banner (Shown when photos attached on non-mobile share browser) -->
-        <div id="desktopShareBanner" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 text-xs text-amber-200 flex items-start gap-3">
-            <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
-            <div class="space-y-1">
-                <p class="font-bold text-amber-300">Info Pengiriman File di Browser Desktop:</p>
-                <p class="leading-relaxed text-amber-200/90">
-                    Upload file foto langsung ke WhatsApp didukung penuh melalui browser HP (Android/iOS). Di PC/Laptop, teks laporan otomatis disalin ke clipboard & WhatsApp Web dibuka—Anda dapat menekan <kbd class="px-1.5 py-0.5 bg-zinc-800 rounded border border-zinc-700 font-mono">Ctrl+V</kbd> atau *drag-and-drop* foto yang telah disimpan.
-                </p>
+        <!-- Fallback Instruction Banner (Shown on Desktop where Web Share files are unsupported) -->
+        <div id="fallbackInstructionBanner" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/40 p-4 text-xs text-amber-200 space-y-1.5">
+            <div class="font-bold text-amber-300 flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Foto Asli Diunduh &amp; WhatsApp Dibuka!</span>
             </div>
+            <p class="leading-relaxed text-amber-100/90">
+                Browser perangkat ini tidak mendukung kirim file langsung ke WhatsApp. Semua foto asli Anda telah <strong>otomatis diunduh</strong> dan teks laporan sudah terisi di WhatsApp—silakan lampirkan foto tersebut di WhatsApp.
+            </p>
         </div>
 
-        <!-- Live Preview Section -->
+        <!-- SECTION 3: LIVE PREVIEW FORMAT LAPORAN -->
         <section class="bg-blip-card border border-blip-border rounded-2xl p-4 sm:p-6 shadow-xl space-y-3">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 text-blip-orange"></i>
-                    <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">Live Preview Format Laporan</h2>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span id="attachmentPill" class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800 flex items-center gap-1.5">
-                        <i data-lucide="paperclip" class="w-3 h-3"></i>
-                        <span>0 Foto</span>
-                    </span>
-                </div>
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">Live Preview Format Laporan</h2>
+                <span id="previewAttachmentTag" class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800">
+                    Teks Saja
+                </span>
             </div>
 
-            <!-- Terminal / WhatsApp Message Preview Box -->
-            <div class="relative group">
+            <div class="relative">
                 <pre id="previewOutput"
                     class="w-full bg-[#070709] border border-zinc-800 rounded-xl p-4 font-mono text-xs sm:text-sm text-zinc-100 leading-relaxed whitespace-pre-wrap break-words select-all overflow-x-auto"></pre>
-                <button type="button" id="btnQuickCopyIcon" title="Salin Teks"
-                    class="absolute top-3 right-3 p-2 rounded-lg bg-zinc-800/90 hover:bg-blip-orange text-zinc-300 hover:text-white border border-zinc-700 transition-all cursor-pointer">
-                    <i data-lucide="copy" class="w-4 h-4"></i>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PRIMARY & SECONDARY ACTION BUTTONS -->
+        <section class="space-y-3 pt-1">
+            <!-- Primary CTA: Kirim ke WhatsApp -->
+            <button type="button" id="btnShareWaPrimary"
+                class="flex items-center justify-center gap-2.5 w-full py-4 px-5 rounded-xl bg-blip-orange hover:bg-blip-orangeHover active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blip-orange/30 transition-all cursor-pointer">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span id="btnPrimaryLabel">Kirim ke WhatsApp</span>
+            </button>
+
+            <!-- Secondary Action Row -->
+            <div id="secondaryActionsGrid" class="grid grid-cols-1 gap-2.5">
+                <button type="button" id="btnCopyText"
+                    class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.99] text-zinc-100 font-bold text-xs sm:text-sm border border-zinc-700 transition-all cursor-pointer">
+                    <svg class="w-4 h-4 text-blip-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span id="btnCopyTextLabel">Copy Laporan</span>
+                </button>
+
+                <button type="button" id="btnSendTextWa"
+                    class="hidden flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.99] text-zinc-100 font-bold text-xs sm:text-sm border border-zinc-700 transition-all cursor-pointer">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <span>Kirim Teks Saja ke WA</span>
                 </button>
             </div>
         </section>
 
-        <!-- Primary Action Buttons (Desktop & Inline) -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <button type="button" id="btnCopy"
-                class="flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base border border-zinc-700 transition-all shadow-lg cursor-pointer">
-                <i data-lucide="clipboard-copy" class="w-5 h-5 text-blip-orange"></i>
-                <span>Copy Laporan</span>
-            </button>
-
-            <button type="button" id="btnWhatsApp"
-                class="flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-xl bg-blip-orange hover:bg-blip-orangeHover active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-blip-orange/25 transition-all cursor-pointer">
-                <i data-lucide="send" class="w-5 h-5"></i>
-                <span id="btnWhatsAppLabel">Kirim ke WhatsApp</span>
-            </button>
-        </section>
-
     </main>
 
-    <!-- Sticky Bottom Action Bar for Mobile Thumb Reach -->
-    <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-blip-dark/95 backdrop-blur-md border-t border-blip-border p-3 flex items-center gap-2.5">
+    <!-- Mobile Sticky Bottom Bar -->
+    <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-blip-dark/95 backdrop-blur-md border-t border-blip-border p-3 flex items-center gap-2">
         <button type="button" id="btnCopyMobile"
-            class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-zinc-800 active:bg-zinc-700 text-white font-bold text-sm border border-zinc-700 transition-all">
-            <i data-lucide="copy" class="w-4 h-4 text-blip-orange"></i>
-            <span>Copy</span>
+            class="flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-zinc-800 active:bg-zinc-700 text-white font-bold text-xs border border-zinc-700">
+            <span id="btnCopyMobileLabel">Copy Laporan</span>
         </button>
-        <button type="button" id="btnWhatsAppMobile"
-            class="flex-[1.6] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blip-orange active:bg-blip-orangeHover text-white font-bold text-sm shadow-lg shadow-blip-orange/30 transition-all">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span id="btnWhatsAppMobileLabel">Kirim ke WhatsApp</span>
+        <button type="button" id="btnShareWaMobile"
+            class="flex-[2] flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-blip-orange active:bg-blip-orangeHover text-white font-extrabold text-xs shadow-lg shadow-blip-orange/30">
+            <span id="btnMobilePrimaryLabel">Kirim ke WhatsApp</span>
         </button>
+    </div>
+
+    <!-- Full Image Lightbox Modal (Tap-to-view original photo) -->
+    <div id="imagePreviewModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4">
+        <div class="w-full max-w-2xl flex items-center justify-between mb-3">
+            <span id="modalPhotoTitle" class="text-xs font-mono font-bold text-blip-orange">Foto #1</span>
+            <button type="button" id="btnCloseImageModal"
+                class="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold border border-zinc-700 cursor-pointer">
+                Tutup ×
+            </button>
+        </div>
+        <div class="w-full max-w-2xl max-h-[80vh] flex items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+            <img id="modalFullImage" src="" alt="Preview Foto Asli" class="max-w-full max-h-[80vh] object-contain">
+        </div>
+    </div>
+
+    <!-- Modal Guide when OS shares files without text caption -->
+    <div id="pasteGuideModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-blip-card border border-blip-orange/60 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blip-orange/20 text-blip-orange flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-base font-extrabold text-white">Teks Laporan Otomatis Di-COPY!</h3>
+                    <p class="text-xs text-zinc-300 leading-relaxed">
+                        Pilih <strong>WhatsApp</strong> &rarr; pilih grup/kontak tujuan &rarr; tekan <strong>PASTE (Tempel)</strong> di kolom keterangan foto jika belum terisi otomatis.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <button type="button" id="btnClosePasteModal"
+                    class="px-4 py-2 rounded-xl bg-blip-orange hover:bg-blip-orangeHover text-white font-bold text-xs cursor-pointer">
+                    Mengerti
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- Toast Notification -->
     <div id="toast"
         class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300 w-[92%] max-w-md">
-        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 border border-blip-orange/60 text-white shadow-2xl shadow-black/80">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 border border-blip-orange/70 text-white shadow-2xl">
             <div class="w-6 h-6 rounded-full bg-blip-orange/20 flex items-center justify-center text-blip-orange shrink-0">
-                <i data-lucide="check" class="w-4 h-4"></i>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <span id="toastMessage" class="text-xs sm:text-sm font-semibold leading-snug">Teks berhasil disalin!</span>
+            <span id="toastMessage" class="text-xs sm:text-sm font-semibold leading-snug">Teks laporan berhasil disalin!</span>
         </div>
     </div>
 
@@ -538,16 +473,10 @@
         &copy; 2026 PT BLIP Integrator Provider &bull; Preventive Maintenance Field Report System
     </footer>
 
-    <!-- Application Logic -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Initialize Lucide Icons
-            if (window.lucide) {
-                lucide.createIcons();
-            }
-
-            // DOM Elements
-            const liveDateTimeEl = document.getElementById('liveDateTime').querySelector('span');
+            // Form Elements
+            const liveDateTimeEl = document.getElementById('liveDateTime');
             const inputSegmen = document.getElementById('inputSegmen');
             const inputKabel = document.getElementById('inputKabel');
             const inputTiang = document.getElementById('inputTiang');
@@ -559,29 +488,36 @@
             const inputKet = document.getElementById('inputKet');
             const previewOutput = document.getElementById('previewOutput');
 
-            // Photo Elements
+            // Photo & Sharing Elements
+            const envModeBadge = document.getElementById('envModeBadge');
             const inputCamera = document.getElementById('inputCamera');
             const inputGallery = document.getElementById('inputGallery');
-            const toggleWatermark = document.getElementById('toggleWatermark');
-            const photoGalleryContainer = document.getElementById('photoGalleryContainer');
+            const photoWorkspace = document.getElementById('photoWorkspace');
+            const photoCountLabel = document.getElementById('photoCountLabel');
             const photoGrid = document.getElementById('photoGrid');
-            const photoSectionBadge = document.getElementById('photoSectionBadge');
-            const attachmentPill = document.getElementById('attachmentPill');
-            const desktopShareBanner = document.getElementById('desktopShareBanner');
-            const btnWhatsAppLabel = document.getElementById('btnWhatsAppLabel');
-            const btnWhatsAppMobileLabel = document.getElementById('btnWhatsAppMobileLabel');
+            const fallbackInstructionBanner = document.getElementById('fallbackInstructionBanner');
+            const previewAttachmentTag = document.getElementById('previewAttachmentTag');
+            const btnPrimaryLabel = document.getElementById('btnPrimaryLabel');
+            const btnMobilePrimaryLabel = document.getElementById('btnMobilePrimaryLabel');
+            const secondaryActionsGrid = document.getElementById('secondaryActionsGrid');
+            const btnSendTextWa = document.getElementById('btnSendTextWa');
+            const pasteGuideModal = document.getElementById('pasteGuideModal');
+            const imagePreviewModal = document.getElementById('imagePreviewModal');
+            const modalFullImage = document.getElementById('modalFullImage');
+            const modalPhotoTitle = document.getElementById('modalPhotoTitle');
 
+            // Toast Elements
             const toastEl = document.getElementById('toast');
             const toastMsgEl = document.getElementById('toastMessage');
-            let toastTimeout = null;
+            let toastTimer = null;
 
-            const STORAGE_KEY = 'blip_prev_infra_report_v2';
+            const STORAGE_KEY = 'blip_prev_infra_report_v4';
 
-            // State for attached preventive photos: array of { id, name, dataUrl, timestamp }
-            let attachedPhotos = [];
+            // Store original File objects 100% as-is ("apa adanya")
+            let uploadedFiles = [];
+            let previewObjectUrls = [];
 
-            // Default initial state matching exact specification
-            const DEFAULT_STATE = {
+            const DEFAULT_VALUES = {
                 segmen: 'Infra Jl. Lingkar Selatan(Dr Sudjono)',
                 kabel: '96',
                 tiang: '15',
@@ -594,100 +530,112 @@
             };
 
             /**
-             * Format current date & time as DD/MM/YYYY HH:mm
+             * Format timestamp in WITA (DD/MM/YYYY HH:mm WITA)
              */
-            function getFormattedTimestamp(dateObj = new Date()) {
-                const pad = (n) => String(n).padStart(2, '0');
-                const day = pad(dateObj.getDate());
-                const month = pad(dateObj.getMonth() + 1);
-                const year = dateObj.getFullYear();
-                const hours = pad(dateObj.getHours());
-                const minutes = pad(dateObj.getMinutes());
-                return `${day}/${month}/${year} ${hours}:${minutes}`;
+            function getWitaTimestamp(dateObj = new Date()) {
+                try {
+                    const formatter = new Intl.DateTimeFormat('en-GB', {
+                        timeZone: 'Asia/Makassar',
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false
+                    });
+                    const parts = formatter.formatToParts(dateObj);
+                    const map = {};
+                    parts.forEach(p => { map[p.type] = p.value; });
+                    return `${map.day}/${map.month}/${map.year} ${map.hour}:${map.minute} WITA`;
+                } catch (e) {
+                    const pad = (n) => String(n).padStart(2, '0');
+                    return `${pad(dateObj.getDate())}/${pad(dateObj.getMonth() + 1)}/${dateObj.getFullYear()} ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())} WITA`;
+                }
             }
 
-            /**
-             * Update live clock in header
-             */
-            function updateLiveClock() {
-                liveDateTimeEl.textContent = getFormattedTimestamp(new Date());
+            function getShortDateOnly(dateObj = new Date()) {
+                return getWitaTimestamp(dateObj).split(' ')[0];
             }
-            updateLiveClock();
-            setInterval(updateLiveClock, 15000);
+
+            function updateClock() {
+                liveDateTimeEl.textContent = getWitaTimestamp(new Date());
+            }
+            updateClock();
+            setInterval(updateClock, 15000);
 
             /**
-             * Show non-blocking toast notification
+             * Detect OS File Share Capability
              */
-            function showToast(message, duration = 2800) {
-                toastMsgEl.textContent = message;
+            function detectShareSupport() {
+                let supportsDirectFileShare = false;
+                try {
+                    if (window.isSecureContext && typeof navigator.canShare === 'function') {
+                        const testFile = new File([new Uint8Array([1])], 'test.jpg', { type: 'image/jpeg' });
+                        supportsDirectFileShare = navigator.canShare({ files: [testFile] });
+                    }
+                } catch (e) {
+                    supportsDirectFileShare = false;
+                }
+
+                if (supportsDirectFileShare) {
+                    envModeBadge.textContent = 'Direct Share Foto + Teks WA';
+                    envModeBadge.className = 'text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                } else {
+                    envModeBadge.textContent = 'Foto Asli (Auto-Download + WA)';
+                    envModeBadge.className = 'text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                }
+                return supportsDirectFileShare;
+            }
+            detectShareSupport();
+
+            /**
+             * Show non-blocking Toast
+             */
+            function showToast(msg, duration = 3200) {
+                toastMsgEl.textContent = msg;
                 toastEl.classList.remove('opacity-0', '-translate-y-3');
                 toastEl.classList.add('opacity-100', 'translate-y-0');
-
-                if (toastTimeout) clearTimeout(toastTimeout);
-                toastTimeout = setTimeout(() => {
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
                     toastEl.classList.remove('opacity-100', 'translate-y-0');
                     toastEl.classList.add('opacity-0', '-translate-y-3');
                 }, duration);
             }
 
             /**
-             * Update status pill styling & input color dynamically
+             * Synchronous-first Clipboard Copy so user-gesture token is never lost
              */
-            function updateStatusUI(val) {
-                const upper = val.trim().toUpperCase();
-                inputStatus.classList.remove('text-emerald-400', 'text-rose-400', 'text-amber-400', 'text-white');
+            function copyTextToClipboardSync(text, showNotification = true) {
+                let success = false;
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try {
+                    success = document.execCommand('copy');
+                } catch (e) {
+                    success = false;
+                }
+                document.body.removeChild(ta);
 
-                if (upper === 'OK') {
-                    inputStatus.classList.add('text-emerald-400');
-                } else if (upper.includes('NOT OK')) {
-                    inputStatus.classList.add('text-rose-400');
-                } else if (upper.includes('TEMUAN')) {
-                    inputStatus.classList.add('text-amber-400');
-                } else {
-                    inputStatus.classList.add('text-white');
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                    success = true;
                 }
 
-                // Highlight active status pill
-                document.querySelectorAll('.status-pill').forEach(pill => {
-                    const pillStatus = pill.getAttribute('data-status');
-                    pill.className = 'status-pill py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer';
-
-                    if (pillStatus === upper) {
-                        if (pillStatus === 'OK') {
-                            pill.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-500', 'shadow-sm', 'shadow-emerald-500/20');
-                        } else if (pillStatus === 'NOT OK') {
-                            pill.classList.add('bg-rose-500/20', 'text-rose-300', 'border-rose-500', 'shadow-sm', 'shadow-rose-500/20');
-                        } else if (pillStatus === 'TEMUAN') {
-                            pill.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-500', 'shadow-sm', 'shadow-amber-500/20');
-                        }
-                    } else {
-                        pill.classList.add('bg-zinc-900', 'text-zinc-400', 'border-zinc-800', 'hover:border-zinc-700');
-                    }
-                });
+                if (success && showNotification) {
+                    showToast('Teks laporan berhasil di-COPY!');
+                }
+                return success;
             }
 
             /**
-             * Highlight active core count chip
-             */
-            function updateCoreChipUI(val) {
-                document.querySelectorAll('.core-chip').forEach(chip => {
-                    const coreVal = chip.getAttribute('data-core');
-                    if (coreVal === String(val)) {
-                        chip.classList.remove('bg-zinc-900', 'text-zinc-300', 'border-zinc-800');
-                        chip.classList.add('bg-blip-orange/20', 'text-blip-orange', 'border-blip-orange');
-                    } else {
-                        chip.classList.remove('bg-blip-orange/20', 'text-blip-orange', 'border-blip-orange');
-                        chip.classList.add('bg-zinc-900', 'text-zinc-300', 'border-zinc-800');
-                    }
-                });
-            }
-
-            /**
-             * Format report text strictly according to required structure:
-             * ==> REPORT PREV INFRA <==
-             * SEGMEN : ...
-             * ...
-             * KET :- (when empty or "-")
+             * Generate exact required report text
              */
             function generateReportText() {
                 const segmen = inputSegmen.value.trim() || '-';
@@ -717,16 +665,63 @@
             }
 
             /**
-             * Render live preview and save draft to localStorage
+             * Highlight active core chip matching KABEL input
+             */
+            function updateCoreChipsUI(val) {
+                document.querySelectorAll('.core-chip').forEach(chip => {
+                    const c = chip.getAttribute('data-core');
+                    if (c === String(val)) {
+                        chip.className = 'core-chip py-1 rounded bg-blip-orange text-white text-[10px] font-mono font-extrabold border border-blip-orange transition-colors cursor-pointer';
+                    } else {
+                        chip.className = 'core-chip py-1 rounded bg-zinc-900 hover:bg-blip-orange/25 text-zinc-300 hover:text-blip-orange text-[10px] font-mono font-bold border border-zinc-800 transition-colors cursor-pointer';
+                    }
+                });
+            }
+
+            /**
+             * Update status pill styling
+             */
+            function updateStatusUI(val) {
+                const upper = val.trim().toUpperCase();
+                inputStatus.classList.remove('text-emerald-400', 'text-rose-400', 'text-amber-400', 'text-white');
+
+                if (upper === 'OK') {
+                    inputStatus.classList.add('text-emerald-400');
+                } else if (upper.includes('NOT OK')) {
+                    inputStatus.classList.add('text-rose-400');
+                } else if (upper.includes('PERLU') || upper.includes('TEMUAN')) {
+                    inputStatus.classList.add('text-amber-400');
+                } else {
+                    inputStatus.classList.add('text-white');
+                }
+
+                document.querySelectorAll('.status-pill').forEach(pill => {
+                    const st = pill.getAttribute('data-status');
+                    pill.className = 'status-pill py-2.5 px-1.5 rounded-xl text-[10px] sm:text-[11px] leading-tight font-extrabold border transition-all cursor-pointer';
+                    if (st === upper) {
+                        if (st === 'OK') {
+                            pill.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-500');
+                        } else if (st === 'NOT OK') {
+                            pill.classList.add('bg-rose-500/20', 'text-rose-300', 'border-rose-500');
+                        } else {
+                            pill.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-500');
+                        }
+                    } else {
+                        pill.classList.add('bg-zinc-900', 'text-zinc-400', 'border-zinc-800', 'hover:border-zinc-700');
+                    }
+                });
+            }
+
+            /**
+             * Update Live Preview & Persist Draft
              */
             function updatePreview() {
-                const report = generateReportText();
-                previewOutput.textContent = report;
+                previewOutput.textContent = generateReportText();
                 updateStatusUI(inputStatus.value);
-                updateCoreChipUI(inputKabel.value);
+                updateCoreChipsUI(inputKabel.value);
 
                 try {
-                    const currentData = {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
                         segmen: inputSegmen.value,
                         kabel: inputKabel.value,
                         tiang: inputTiang.value,
@@ -736,499 +731,266 @@
                         odp: inputOdp.value,
                         status: inputStatus.value,
                         ket: inputKet.value
-                    };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData));
-                } catch (e) {
-                    // Ignore storage errors
-                }
+                    }));
+                } catch (e) {}
             }
 
-            /**
-             * Load saved draft if available
-             */
-            function loadSavedState() {
+            function loadSavedDraft() {
                 try {
                     const saved = localStorage.getItem(STORAGE_KEY);
                     if (saved) {
-                        const data = JSON.parse(saved);
-                        inputSegmen.value = data.segmen ?? DEFAULT_STATE.segmen;
-                        inputKabel.value = data.kabel ?? DEFAULT_STATE.kabel;
-                        inputTiang.value = data.tiang ?? DEFAULT_STATE.tiang;
-                        inputOdc.value = data.odc ?? DEFAULT_STATE.odc;
-                        inputJb.value = data.jb ?? DEFAULT_STATE.jb;
-                        inputSlack.value = data.slack ?? DEFAULT_STATE.slack;
-                        inputOdp.value = data.odp ?? DEFAULT_STATE.odp;
-                        inputStatus.value = data.status ?? DEFAULT_STATE.status;
-                        inputKet.value = data.ket ?? DEFAULT_STATE.ket;
+                        const d = JSON.parse(saved);
+                        inputSegmen.value = d.segmen ?? DEFAULT_VALUES.segmen;
+                        inputKabel.value = d.kabel ?? DEFAULT_VALUES.kabel;
+                        inputTiang.value = d.tiang ?? DEFAULT_VALUES.tiang;
+                        inputOdc.value = d.odc ?? DEFAULT_VALUES.odc;
+                        inputJb.value = d.jb ?? DEFAULT_VALUES.jb;
+                        inputSlack.value = d.slack ?? DEFAULT_VALUES.slack;
+                        inputOdp.value = d.odp ?? DEFAULT_VALUES.odp;
+                        inputStatus.value = d.status ?? DEFAULT_VALUES.status;
+                        inputKet.value = d.ket ?? DEFAULT_VALUES.ket;
                     }
-                } catch (e) {
-                    // Fallback to default
-                }
+                } catch (e) {}
                 updatePreview();
             }
 
             /**
-             * Optimize & resize raw uploaded image file on HTML5 Canvas (max 1600px, JPEG 0.85)
+             * Format original file size (KB / MB)
              */
-            function optimizeImageFile(file) {
-                return new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onload = (event) => {
-                        const img = new Image();
-                        img.onload = () => {
-                            const MAX_DIM = 1600;
-                            let width = img.width;
-                            let height = img.height;
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return bytes + ' B';
+                if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+                return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+            }
 
-                            if (width > MAX_DIM || height > MAX_DIM) {
-                                if (width > height) {
-                                    height = Math.round((height * MAX_DIM) / width);
-                                    width = MAX_DIM;
-                                } else {
-                                    width = Math.round((width * MAX_DIM) / height);
-                                    height = MAX_DIM;
-                                }
-                            }
-
-                            const canvas = document.createElement('canvas');
-                            canvas.width = width;
-                            canvas.height = height;
-                            const ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, width, height);
-
-                            const optimizedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
-                            resolve({
-                                id: 'photo_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
-                                name: file.name || `preventive_${Date.now()}.jpg`,
-                                dataUrl: optimizedDataUrl,
-                                timestamp: getFormattedTimestamp(new Date())
-                            });
-                        };
-                        img.onerror = reject;
-                        img.src = event.target.result;
-                    };
-                    reader.onerror = reject;
-                    reader.readAsDataURL(file);
+            /**
+             * Revoke existing ObjectURLs to prevent memory leaks
+             */
+            function revokePreviewUrls() {
+                previewObjectUrls.forEach(url => {
+                    try { URL.revokeObjectURL(url); } catch (e) {}
                 });
+                previewObjectUrls = [];
             }
 
             /**
-             * Render final export image onto canvas (applies optional dark translucent watermark strip)
-             * Returns a Blob ready to be converted into a File or downloaded.
+             * Render Original Photo Thumbnails Grid (100% As-Is)
              */
-            function renderExportImageBlob(photoItem, applyWatermark) {
-                return new Promise((resolve) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        canvas.width = img.width;
-                        canvas.height = img.height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0);
+            function renderPhotoWorkspace() {
+                revokePreviewUrls();
+                const count = uploadedFiles.length;
 
-                        if (applyWatermark) {
-                            const segmenText = inputSegmen.value.trim() || '-';
-                            const statusText = (inputStatus.value.trim() || 'OK').toUpperCase();
-                            const timeText = photoItem.timestamp || getFormattedTimestamp(new Date());
-
-                            // Responsive sizing based on image width
-                            const barHeight = Math.max(64, Math.round(canvas.height * 0.085));
-                            const paddingX = Math.max(20, Math.round(canvas.width * 0.025));
-                            const fontSizeMain = Math.max(16, Math.round(barHeight * 0.30));
-                            const fontSizeSub = Math.max(13, Math.round(barHeight * 0.24));
-
-                            // Dark translucent footer strip
-                            ctx.fillStyle = 'rgba(9, 9, 11, 0.82)';
-                            ctx.fillRect(0, canvas.height - barHeight, canvas.width, barHeight);
-
-                            // Top orange accent line on watermark strip
-                            ctx.fillStyle = '#FB5F08';
-                            ctx.fillRect(0, canvas.height - barHeight, canvas.width, Math.max(3, Math.round(barHeight * 0.05)));
-
-                            // Left text: BLIP Tag & Segmen
-                            ctx.fillStyle = '#FB5F08';
-                            ctx.font = `bold ${fontSizeSub}px Inter, system-ui, sans-serif`;
-                            ctx.textBaseline = 'top';
-                            ctx.fillText('PT BLIP INTEGRATOR PROVIDER • PREVENTIVE INFRA', paddingX, canvas.height - barHeight + Math.round(barHeight * 0.16));
-
-                            ctx.fillStyle = '#FFFFFF';
-                            ctx.font = `bold ${fontSizeMain}px Inter, system-ui, sans-serif`;
-                            ctx.fillText(`SEGMEN: ${segmenText}`, paddingX, canvas.height - barHeight + Math.round(barHeight * 0.50));
-
-                            // Right text: Status & Timestamp
-                            ctx.textAlign = 'right';
-                            ctx.fillStyle = statusText === 'OK' ? '#34D399' : '#FB7185';
-                            ctx.font = `bold ${fontSizeSub}px monospace`;
-                            ctx.fillText(`STATUS: ${statusText}`, canvas.width - paddingX, canvas.height - barHeight + Math.round(barHeight * 0.18));
-
-                            ctx.fillStyle = '#D4D4D8';
-                            ctx.font = `500 ${fontSizeSub}px monospace`;
-                            ctx.fillText(timeText, canvas.width - paddingX, canvas.height - barHeight + Math.round(barHeight * 0.52));
-                        }
-
-                        canvas.toBlob((blob) => {
-                            resolve(blob);
-                        }, 'image/jpeg', 0.85);
-                    };
-                    img.src = photoItem.dataUrl;
-                });
-            }
-
-            /**
-             * Handle incoming files from Camera or Gallery inputs
-             */
-            async function handlePhotoFiles(fileList) {
-                if (!fileList || fileList.length === 0) return;
-
-                showToast('Memproses & mengompresi foto...');
-                const filesArray = Array.from(fileList);
-
-                for (const file of filesArray) {
-                    if (!file.type.startsWith('image/')) continue;
-                    try {
-                        const processed = await optimizeImageFile(file);
-                        attachedPhotos.push(processed);
-                    } catch (err) {
-                        console.error('Gagal memproses gambar:', err);
-                    }
-                }
-
-                renderPhotoGrid();
-                showToast(`${filesArray.length} foto ditambahkan!`);
-            }
-
-            /**
-             * Update Photo Grid UI & Attachment Indicators
-             */
-            function renderPhotoGrid() {
-                const count = attachedPhotos.length;
-
-                // Update badges & buttons
-                photoSectionBadge.textContent = `${count} Foto`;
-                if (count > 0) {
-                    photoSectionBadge.className = 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-blip-orange/20 text-blip-orange border border-blip-orange/40';
-                    attachmentPill.className = 'text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-blip-orange/15 text-blip-orange border border-blip-orange/30 flex items-center gap-1.5';
-                    attachmentPill.querySelector('span').textContent = `${count} Foto Siap Kirim`;
-                    btnWhatsAppLabel.textContent = `Kirim Laporan + ${count} Foto ke WA`;
-                    btnWhatsAppMobileLabel.textContent = `Kirim + ${count} Foto`;
-                    photoGalleryContainer.classList.remove('hidden');
-                } else {
-                    photoSectionBadge.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800';
-                    attachmentPill.className = 'text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800 flex items-center gap-1.5';
-                    attachmentPill.querySelector('span').textContent = '0 Foto';
-                    btnWhatsAppLabel.textContent = 'Kirim ke WhatsApp';
-                    btnWhatsAppMobileLabel.textContent = 'Kirim ke WhatsApp';
-                    photoGalleryContainer.classList.add('hidden');
-                    desktopShareBanner.classList.add('hidden');
-                }
-
-                // Render thumbnails
-                photoGrid.innerHTML = '';
-                const isWatermarkOn = toggleWatermark.checked;
-
-                attachedPhotos.forEach((photo, index) => {
-                    const card = document.createElement('div');
-                    card.className = 'relative group rounded-xl overflow-hidden border border-blip-border bg-zinc-900 aspect-[4/3] flex flex-col justify-between';
-
-                    card.innerHTML = `
-                        <img src="${photo.dataUrl}" alt="Foto Preventive ${index + 1}" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40"></div>
-                        
-                        <!-- Top Bar: Index & Remove Button -->
-                        <div class="absolute top-2 inset-x-2 flex items-center justify-between">
-                            <span class="px-2 py-0.5 rounded-md bg-black/70 text-[10px] font-mono font-bold text-white border border-white/10">
-                                #${index + 1}
-                            </span>
-                            <button type="button" data-remove-id="${photo.id}" title="Hapus Foto"
-                                class="btn-remove-photo w-7 h-7 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white flex items-center justify-center shadow-md transition-colors cursor-pointer">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                            </button>
-                        </div>
-
-                        <!-- Bottom Bar: Timestamp & Download button (highlighted when watermark active) -->
-                        <div class="absolute bottom-2 inset-x-2 flex items-center justify-between gap-1">
-                            <span class="text-[10px] font-mono text-zinc-300 truncate">${photo.timestamp}</span>
-                            <button type="button" data-download-id="${photo.id}" title="Simpan Foto"
-                                class="btn-download-photo flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-bold transition-colors cursor-pointer ${isWatermarkOn ? 'bg-blip-orange text-white shadow' : 'bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 border border-zinc-700'}">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                                <span>Simpan</span>
-                            </button>
-                        </div>
-                    `;
-                    photoGrid.appendChild(card);
-                });
-
-                // Bind Remove & Download events
-                document.querySelectorAll('.btn-remove-photo').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const id = btn.getAttribute('data-remove-id');
-                        attachedPhotos = attachedPhotos.filter(p => p.id !== id);
-                        renderPhotoGrid();
-                        showToast('Foto dihapus.');
-                    });
-                });
-
-                document.querySelectorAll('.btn-download-photo').forEach(btn => {
-                    btn.addEventListener('click', async () => {
-                        const id = btn.getAttribute('data-download-id');
-                        const item = attachedPhotos.find(p => p.id === id);
-                        if (!item) return;
-
-                        const blob = await renderExportImageBlob(item, toggleWatermark.checked);
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement('a');
-                        const safeSegmen = (inputSegmen.value.trim() || 'BLIP').replace(/[^a-zA-Z0-9_-]/g, '_');
-                        a.href = url;
-                        a.download = `PREV_${safeSegmen}_${Date.now()}.jpg`;
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                        URL.revokeObjectURL(url);
-                        showToast('Foto disimpan ke perangkat!');
-                    });
-                });
-            }
-
-            /**
-             * Copy text to clipboard reliably (supports mobile & iframe environments)
-             */
-            function copyTextToClipboard(text, silent = false) {
-                const textArea = document.createElement('textarea');
-                textArea.value = text;
-                textArea.style.position = 'fixed';
-                textArea.style.top = '-9999px';
-                textArea.style.left = '-9999px';
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-
-                let copied = false;
-                try {
-                    copied = document.execCommand('copy');
-                } catch (err) {
-                    copied = false;
-                }
-                document.body.removeChild(textArea);
-
-                if (copied) {
-                    if (!silent) showToast('Teks laporan berhasil disalin!');
-                    return true;
-                } else if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text)
-                        .then(() => {
-                            if (!silent) showToast('Teks laporan berhasil disalin!');
-                        })
-                        .catch(() => {
-                            if (!silent) showToast('Gagal menyalin, silakan salin manual.');
-                        });
-                    return true;
-                }
-                return false;
-            }
-
-            /**
-             * Open WhatsApp text URL fallback
-             */
-            function openWhatsAppTextFallback(reportText) {
-                const encodedText = encodeURIComponent(reportText);
-                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-
-                if (isMobile) {
-                    const appUrl = `whatsapp://send?text=${encodedText}`;
-                    const webFallbackUrl = `https://wa.me/?text=${encodedText}`;
-                    const start = Date.now();
-                    window.location.href = appUrl;
-
-                    setTimeout(() => {
-                        if (Date.now() - start < 1800 && document.hasFocus()) {
-                            window.open(webFallbackUrl, '_blank', 'noopener,noreferrer');
-                        }
-                    }, 1200);
-                } else {
-                    window.open(`https://wa.me/?text=${encodedText}`, '_blank', 'noopener,noreferrer');
-                }
-            }
-
-            /**
-             * Send Report + Optional Preventive Photos to WhatsApp
-             */
-            async function handleSendToWhatsApp() {
-                const reportText = generateReportText();
-
-                // Always copy formatted text silently first as safety backup
-                copyTextToClipboard(reportText, true);
-
-                // Case 1: Photos are attached
-                if (attachedPhotos.length > 0) {
-                    const applyWatermark = toggleWatermark.checked;
-                    const safeSegmen = (inputSegmen.value.trim() || 'BLIP').replace(/[^a-zA-Z0-9_-]/g, '_');
-
-                    // Build File objects from canvas blobs
-                    const imageFiles = [];
-                    for (let i = 0; i < attachedPhotos.length; i++) {
-                        const blob = await renderExportImageBlob(attachedPhotos[i], applyWatermark);
-                        if (blob) {
-                            const file = new File([blob], `PREV_${safeSegmen}_${i + 1}.jpg`, { type: 'image/jpeg' });
-                            imageFiles.push(file);
-                        }
-                    }
-
-                    // Check Web Share API file support (Mobile Android/iOS)
-                    if (navigator.canShare && navigator.canShare({ files: imageFiles })) {
-                        try {
-                            await navigator.share({
-                                files: imageFiles,
-                                text: reportText
-                            });
-                            showToast('Berhasil membuka menu share WhatsApp!');
-                            return;
-                        } catch (err) {
-                            // User cancelled share sheet or browser aborted
-                            if (err && err.name === 'AbortError') {
-                                showToast('Pengiriman dibatalkan.');
-                                return;
-                            }
-                        }
-                    }
-
-                    // Desktop browser fallback (does not support navigator.canShare with files)
-                    desktopShareBanner.classList.remove('hidden');
-                    showToast('Teks disalin! Buka WhatsApp Web untuk menempel teks & foto.', 4200);
-                    openWhatsAppTextFallback(reportText);
+                if (count === 0) {
+                    photoWorkspace.classList.add('hidden');
+                    fallbackInstructionBanner.classList.add('hidden');
+                    btnSendTextWa.classList.add('hidden');
+                    secondaryActionsGrid.className = 'grid grid-cols-1 gap-2.5';
+                    previewAttachmentTag.textContent = 'Teks Saja';
+                    previewAttachmentTag.className = 'text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800';
+                    btnPrimaryLabel.textContent = 'Kirim ke WhatsApp';
+                    btnMobilePrimaryLabel.textContent = 'Kirim ke WhatsApp';
                     return;
                 }
 
-                // Case 2: No photos attached -> direct WhatsApp text deep-link
-                openWhatsAppTextFallback(reportText);
+                photoWorkspace.classList.remove('hidden');
+                btnSendTextWa.classList.remove('hidden');
+                secondaryActionsGrid.className = 'grid grid-cols-2 gap-2.5';
+                photoCountLabel.textContent = `${count} Foto Asli Terlampir`;
+
+                previewAttachmentTag.textContent = `${count} Foto Asli`;
+                previewAttachmentTag.className = 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-blip-orange/20 text-blip-orange border border-blip-orange/40';
+
+                btnPrimaryLabel.textContent = `Kirim ${count} Foto + Laporan ke WA`;
+                btnMobilePrimaryLabel.textContent = `Kirim ${count} Foto + WA`;
+
+                photoGrid.innerHTML = '';
+                uploadedFiles.forEach((file, idx) => {
+                    const objUrl = URL.createObjectURL(file);
+                    previewObjectUrls.push(objUrl);
+
+                    const card = document.createElement('div');
+                    card.className = 'relative rounded-xl overflow-hidden border border-blip-border bg-zinc-900 aspect-[4/3] group';
+                    card.innerHTML = `
+                        <img src="${objUrl}" alt="Foto #${idx + 1}" class="btn-view-photo w-full h-full object-cover cursor-pointer">
+                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"></div>
+                        <div class="absolute top-2 inset-x-2 flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono font-bold text-blip-orange border border-white/10">#${idx + 1}</span>
+                            <button type="button" data-del-idx="${idx}" title="Hapus Foto"
+                                class="btn-del-photo w-7 h-7 rounded-lg bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow cursor-pointer">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                        </div>
+                        <div class="pointer-events-none absolute bottom-1.5 left-2 right-2 flex items-center justify-between text-[10px] font-mono text-zinc-200">
+                            <span class="truncate max-w-[65%]">${file.name}</span>
+                            <span class="text-zinc-400 shrink-0">${formatFileSize(file.size)}</span>
+                        </div>
+                    `;
+                    photoGrid.appendChild(card);
+
+                    // Tap to view full image modal
+                    card.querySelector('.btn-view-photo').addEventListener('click', () => {
+                        modalPhotoTitle.textContent = `Foto #${idx + 1} • ${file.name} (${formatFileSize(file.size)})`;
+                        modalFullImage.src = objUrl;
+                        imagePreviewModal.classList.remove('hidden');
+                    });
+                });
+
+                document.querySelectorAll('.btn-del-photo').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(btn.getAttribute('data-del-idx'), 10);
+                        uploadedFiles.splice(idx, 1);
+                        renderPhotoWorkspace();
+                        showToast('Foto dihapus.');
+                    });
+                });
             }
 
-            // Input Event Listeners for Real-Time Preview
-            const allInputs = [
-                inputSegmen, inputKabel, inputTiang, inputOdc,
-                inputJb, inputSlack, inputOdp, inputStatus, inputKet
-            ];
+            /**
+             * Store Original Files Directly (100% As-Is, normalizing only empty MIME type)
+             */
+            function onFilesSelected(fileList) {
+                if (!fileList || fileList.length === 0) return;
+                let added = 0;
 
-            allInputs.forEach(el => {
+                for (const file of Array.from(fileList)) {
+                    let normalizedFile = file;
+                    if (!file.type) {
+                        normalizedFile = new File([file], file.name || `foto_${Date.now()}.jpg`, {
+                            type: 'image/jpeg',
+                            lastModified: file.lastModified
+                        });
+                    }
+                    uploadedFiles.push(normalizedFile);
+                    added++;
+                }
+
+                renderPhotoWorkspace();
+                if (added > 0) {
+                    showToast(`${added} foto asli ditambahkan!`);
+                }
+            }
+
+            /**
+             * Trigger direct browser download for original File array (Desktop fallback)
+             */
+            function downloadOriginalFilesToDevice(files) {
+                files.forEach((file, idx) => {
+                    setTimeout(() => {
+                        const url = URL.createObjectURL(file);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = file.name || `foto_preventive_${idx + 1}.jpg`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(url), 1500);
+                    }, idx * 250);
+                });
+            }
+
+            /**
+             * Open WhatsApp with pre-filled text (whatsapp://send?text=... with https://wa.me/?text=... fallback)
+             */
+            function openWhatsAppWithText(reportText) {
+                const encoded = encodeURIComponent(reportText);
+                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+                if (isMobile) {
+                    const appDeepLink = `whatsapp://send?text=${encoded}`;
+                    const webFallback = `https://wa.me/?text=${encoded}`;
+                    const start = Date.now();
+                    window.location.href = appDeepLink;
+
+                    setTimeout(() => {
+                        if (Date.now() - start < 2000 && document.hasFocus()) {
+                            window.open(webFallback, '_blank', 'noopener,noreferrer');
+                        }
+                    }, 1200);
+                } else {
+                    window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
+                }
+            }
+
+            /**
+             * PRIMARY ACTION: 'Kirim ke WhatsApp'
+             * Synchronous user-gesture execution (NO await before navigator.share!)
+             */
+            function handlePrimaryShareToWhatsApp() {
+                const reportText = generateReportText();
+
+                // 1. Copy report text synchronously first (no await!)
+                copyTextToClipboardSync(reportText, false);
+
+                // 2. If no photos attached, open WhatsApp directly with pre-filled report text
+                if (uploadedFiles.length === 0) {
+                    showToast('Membuka WhatsApp dengan teks laporan...');
+                    openWhatsAppWithText(reportText);
+                    return;
+                }
+
+                // 3. Photos attached -> Call navigator.share SYNCHRONOUSLY inside click handler
+                let canShareFilesAndText = false;
+                let canShareFilesOnly = false;
+
+                try {
+                    if (window.isSecureContext && typeof navigator.canShare === 'function') {
+                        canShareFilesAndText = navigator.canShare({ files: uploadedFiles, text: reportText });
+                        if (!canShareFilesAndText) {
+                            canShareFilesOnly = navigator.canShare({ files: uploadedFiles });
+                        }
+                    }
+                } catch (e) {
+                    canShareFilesAndText = false;
+                    canShareFilesOnly = false;
+                }
+
+                if (canShareFilesAndText) {
+                    navigator.share({
+                        files: uploadedFiles,
+                        text: reportText
+                    }).catch((err) => {
+                        if (err && err.name === 'AbortError') {
+                            showToast('Pengiriman dibatalkan.');
+                        } else {
+                            // If combined share rejects on specific Android WebView, retry files-only + clipboard notice
+                            pasteGuideModal.classList.remove('hidden');
+                            showToast('Teks laporan sudah di-COPY ke clipboard! Tempel (Paste) di caption WhatsApp.', 5000);
+                            navigator.share({ files: uploadedFiles }).catch(() => {});
+                        }
+                    });
+                    return;
+                }
+
+                if (canShareFilesOnly) {
+                    pasteGuideModal.classList.remove('hidden');
+                    showToast('Teks laporan sudah di-COPY ke clipboard! Tempel (Paste) di keterangan foto WhatsApp.', 5500);
+                    navigator.share({
+                        files: uploadedFiles
+                    }).catch((err) => {
+                        pasteGuideModal.classList.add('hidden');
+                        if (err && err.name === 'AbortError') {
+                            showToast('Pengiriman dibatalkan.');
+                        }
+                    });
+                    return;
+                }
+
+                // 4. Desktop / Unsupported Fallback: Download original photos as-is, copy text, open WhatsApp
+                downloadOriginalFilesToDevice(uploadedFiles);
+                fallbackInstructionBanner.classList.remove('hidden');
+                showToast('Foto asli otomatis diunduh & teks laporan di-COPY! Membuka WhatsApp...', 4500);
+                setTimeout(() => {
+                    openWhatsAppWithText(reportText);
+                }, 400);
+            }
+
+            // Event Listeners: Real-time Input Updates
+            [inputSegmen, inputKabel, inputTiang, inputOdc, inputJb, inputSlack, inputOdp, inputStatus, inputKet].forEach(el => {
+                if (!el) return;
                 el.addEventListener('input', updatePreview);
                 el.addEventListener('change', updatePreview);
             });
 
-            // Number Stepper Buttons (- / +)
-            document.querySelectorAll('.stepper-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const targetId = btn.getAttribute('data-target');
-                    const step = parseInt(btn.getAttribute('data-step'), 10);
-                    const targetInput = document.getElementById(targetId);
-                    if (!targetInput) return;
-
-                    const currentVal = parseInt(targetInput.value, 10) || 0;
-                    targetInput.value = Math.max(0, currentVal + step);
-                    updatePreview();
-                });
-            });
-
-            // Quick Segmen Preset Chips
-            document.querySelectorAll('.preset-chip').forEach(chip => {
-                chip.addEventListener('click', () => {
-                    inputSegmen.value = chip.getAttribute('data-preset');
-                    updatePreview();
-                });
-            });
-
-            // Quick Core Count Chips
-            document.querySelectorAll('.core-chip').forEach(chip => {
-                chip.addEventListener('click', () => {
-                    inputKabel.value = chip.getAttribute('data-core');
-                    updatePreview();
-                });
-            });
-
-            // Quick Status Pills
-            document.querySelectorAll('.status-pill').forEach(pill => {
-                pill.addEventListener('click', () => {
-                    inputStatus.value = pill.getAttribute('data-status');
-                    updatePreview();
-                });
-            });
-
-            // Clear Segmen Button
-            document.getElementById('btnClearSegmen').addEventListener('click', () => {
-                inputSegmen.value = '';
-                inputSegmen.focus();
-                updatePreview();
-            });
-
-            // Fill Default Example Button
-            document.getElementById('btnFillSample').addEventListener('click', () => {
-                inputSegmen.value = DEFAULT_STATE.segmen;
-                inputKabel.value = DEFAULT_STATE.kabel;
-                inputTiang.value = DEFAULT_STATE.tiang;
-                inputOdc.value = DEFAULT_STATE.odc;
-                inputJb.value = DEFAULT_STATE.jb;
-                inputSlack.value = DEFAULT_STATE.slack;
-                inputOdp.value = DEFAULT_STATE.odp;
-                inputStatus.value = DEFAULT_STATE.status;
-                inputKet.value = DEFAULT_STATE.ket;
-                updatePreview();
-                showToast('Contoh laporan default dimuat!');
-            });
-
-            // Photo Upload & Watermark Listeners
-            document.getElementById('btnTriggerCamera').addEventListener('click', () => {
-                inputCamera.value = '';
-                inputCamera.click();
-            });
-
-            document.getElementById('btnTriggerGallery').addEventListener('click', () => {
-                inputGallery.value = '';
-                inputGallery.click();
-            });
-
-            inputCamera.addEventListener('change', (e) => handlePhotoFiles(e.target.files));
-            inputGallery.addEventListener('change', (e) => handlePhotoFiles(e.target.files));
-
-            toggleWatermark.addEventListener('change', () => {
-                renderPhotoGrid();
-                showToast(toggleWatermark.checked ? 'Watermark foto diaktifkan.' : 'Watermark foto dinonaktifkan.');
-            });
-
-            document.getElementById('btnClearAllPhotos').addEventListener('click', () => {
-                attachedPhotos = [];
-                renderPhotoGrid();
-                showToast('Semua foto dihapus.');
-            });
-
-            // Reset Form & Photos Button
-            document.getElementById('btnReset').addEventListener('click', () => {
-                inputSegmen.value = '';
-                inputKabel.value = '0';
-                inputTiang.value = '0';
-                inputOdc.value = '0';
-                inputJb.value = '0';
-                inputSlack.value = '0';
-                inputOdp.value = '0';
-                inputStatus.value = 'OK';
-                inputKet.value = '';
-                attachedPhotos = [];
-                localStorage.removeItem(STORAGE_KEY);
-                updatePreview();
-                renderPhotoGrid();
-                inputSegmen.focus();
-                showToast('Form & lampiran foto berhasil direset!');
-            });
-
-            // Copy & WhatsApp Action Bindings
-            document.getElementById('btnCopy').addEventListener('click', () => copyTextToClipboard(generateReportText(), false));
-            document.getElementById('btnCopyMobile').addEventListener('click', () => copyTextToClipboard(generateReportText(), false));
-            document.getElementById('btnQuickCopyIcon').addEventListener('click', () => copyTextToClipboard(generateReportText(), false));
-
-            document.getElementById('btnWhatsApp').addEventListener('click', handleSendToWhatsApp);
-            document.getElementById('btnWhatsAppMobile').addEventListener('click', handleSendToWhatsApp);
-
-            // Initial load
-            loadSavedState();
-            renderPhotoGrid();
-        });
-    </script>
-</body>
-</html>
+            // Stepper Buttons (- / +)
+// ... existing code ... -->
