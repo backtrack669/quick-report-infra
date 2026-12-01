@@ -993,4 +993,208 @@
             });
 
             // Stepper Buttons (- / +)
-// ... existing code ... -->
+            document.querySelectorAll('.stepper-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-target');
+                    const step = parseInt(btn.getAttribute('data-step'), 10) || 0;
+                    const targetInput = document.getElementById(targetId);
+                    if (!targetInput) return;
+
+                    const currentVal = parseInt(targetInput.value, 10) || 0;
+                    const nextVal = Math.max(0, currentVal + step);
+                    targetInput.value = nextVal;
+                    updatePreview();
+                });
+            });
+
+            // Quick Core Chips (6, 12, 24, 48, 96, 144)
+            document.querySelectorAll('.core-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const coreVal = chip.getAttribute('data-core');
+                    if (coreVal && inputKabel) {
+                        inputKabel.value = coreVal;
+                        updatePreview();
+                    }
+                });
+            });
+
+            // Preset Segmen Chips
+            document.querySelectorAll('.preset-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const presetVal = chip.getAttribute('data-preset');
+                    if (presetVal && inputSegmen) {
+                        inputSegmen.value = presetVal;
+                        updatePreview();
+                    }
+                });
+            });
+
+            // Status Quick Pills
+            document.querySelectorAll('.status-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const statusVal = pill.getAttribute('data-status');
+                    if (statusVal && inputStatus) {
+                        inputStatus.value = statusVal;
+                        updatePreview();
+                    }
+                });
+            });
+
+            // Clear Segmen & Clear Ket Buttons
+            const btnClearSegmen = document.getElementById('btnClearSegmen');
+            if (btnClearSegmen) {
+                btnClearSegmen.addEventListener('click', () => {
+                    inputSegmen.value = '';
+                    inputSegmen.focus();
+                    updatePreview();
+                });
+            }
+
+            const btnClearKet = document.getElementById('btnClearKet');
+            if (btnClearKet) {
+                btnClearKet.addEventListener('click', () => {
+                    inputKet.value = '';
+                    inputKet.focus();
+                    updatePreview();
+                });
+            }
+
+            // Fill Default Sample Button
+            const btnFillSample = document.getElementById('btnFillSample');
+            if (btnFillSample) {
+                btnFillSample.addEventListener('click', () => {
+                    inputSegmen.value = DEFAULT_VALUES.segmen;
+                    inputKabel.value = DEFAULT_VALUES.kabel;
+                    inputTiang.value = DEFAULT_VALUES.tiang;
+                    inputOdc.value = DEFAULT_VALUES.odc;
+                    inputJb.value = DEFAULT_VALUES.jb;
+                    inputSlack.value = DEFAULT_VALUES.slack;
+                    inputOdp.value = DEFAULT_VALUES.odp;
+                    inputStatus.value = DEFAULT_VALUES.status;
+                    inputKet.value = DEFAULT_VALUES.ket;
+                    updatePreview();
+                    showToast('Data contoh default berhasil diisi.');
+                });
+            }
+
+            // Reset Form & Photos Button
+            const btnReset = document.getElementById('btnReset');
+            if (btnReset) {
+                btnReset.addEventListener('click', () => {
+                    inputSegmen.value = '';
+                    inputKabel.value = '0';
+                    inputTiang.value = '0';
+                    inputOdc.value = '0';
+                    inputJb.value = '0';
+                    inputSlack.value = '0';
+                    inputOdp.value = '0';
+                    inputStatus.value = 'OK';
+                    inputKet.value = '';
+                    uploadedFiles = [];
+                    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+                    renderPhotoWorkspace();
+                    updatePreview();
+                    showToast('Form dan lampiran foto berhasil di-reset.');
+                });
+            }
+
+            // Camera & Gallery Triggers
+            const btnTriggerCamera = document.getElementById('btnTriggerCamera');
+            if (btnTriggerCamera && inputCamera) {
+                btnTriggerCamera.addEventListener('click', () => inputCamera.click());
+                inputCamera.addEventListener('change', (e) => {
+                    onFilesSelected(e.target.files);
+                    e.target.value = '';
+                });
+            }
+
+            const btnTriggerGallery = document.getElementById('btnTriggerGallery');
+            if (btnTriggerGallery && inputGallery) {
+                btnTriggerGallery.addEventListener('click', () => inputGallery.click());
+                inputGallery.addEventListener('change', (e) => {
+                    onFilesSelected(e.target.files);
+                    e.target.value = '';
+                });
+            }
+
+            // Clear All Photos Button
+            const btnClearAllPhotos = document.getElementById('btnClearAllPhotos');
+            if (btnClearAllPhotos) {
+                btnClearAllPhotos.addEventListener('click', () => {
+                    uploadedFiles = [];
+                    renderPhotoWorkspace();
+                    showToast('Semua foto dihapus.');
+                });
+            }
+
+            // Copy Report Buttons (Desktop & Mobile)
+            function handleCopyButtonClick() {
+                const text = generateReportText();
+                const ok = copyTextToClipboardSync(text, true);
+                if (ok) {
+                    const desktopLabel = document.getElementById('btnCopyTextLabel');
+                    const mobileLabel = document.getElementById('btnCopyMobileLabel');
+                    if (desktopLabel) desktopLabel.textContent = 'Tersalin!';
+                    if (mobileLabel) mobileLabel.textContent = 'Tersalin!';
+                    setTimeout(() => {
+                        if (desktopLabel) desktopLabel.textContent = 'Copy Laporan';
+                        if (mobileLabel) mobileLabel.textContent = 'Copy Laporan';
+                    }, 1800);
+                }
+            }
+
+            const btnCopyText = document.getElementById('btnCopyText');
+            const btnCopyMobile = document.getElementById('btnCopyMobile');
+            if (btnCopyText) btnCopyText.addEventListener('click', handleCopyButtonClick);
+            if (btnCopyMobile) btnCopyMobile.addEventListener('click', handleCopyButtonClick);
+
+            // Primary Share to WhatsApp Buttons (Desktop & Mobile)
+            const btnShareWaPrimary = document.getElementById('btnShareWaPrimary');
+            const btnShareWaMobile = document.getElementById('btnShareWaMobile');
+            if (btnShareWaPrimary) btnShareWaPrimary.addEventListener('click', handlePrimaryShareToWhatsApp);
+            if (btnShareWaMobile) btnShareWaMobile.addEventListener('click', handlePrimaryShareToWhatsApp);
+
+            // Secondary Send Text Only to WA Button
+            if (btnSendTextWa) {
+                btnSendTextWa.addEventListener('click', () => {
+                    const text = generateReportText();
+                    copyTextToClipboardSync(text, false);
+                    showToast('Membuka WhatsApp dengan teks laporan...');
+                    openWhatsAppWithText(text);
+                });
+            }
+
+            // Modal Close Handlers
+            const btnCloseImageModal = document.getElementById('btnCloseImageModal');
+            if (btnCloseImageModal && imagePreviewModal) {
+                btnCloseImageModal.addEventListener('click', () => {
+                    imagePreviewModal.classList.add('hidden');
+                    modalFullImage.src = '';
+                });
+                imagePreviewModal.addEventListener('click', (e) => {
+                    if (e.target === imagePreviewModal) {
+                        imagePreviewModal.classList.add('hidden');
+                        modalFullImage.src = '';
+                    }
+                });
+            }
+
+            const btnClosePasteModal = document.getElementById('btnClosePasteModal');
+            if (btnClosePasteModal && pasteGuideModal) {
+                btnClosePasteModal.addEventListener('click', () => {
+                    pasteGuideModal.classList.add('hidden');
+                });
+                pasteGuideModal.addEventListener('click', (e) => {
+                    if (e.target === pasteGuideModal) {
+                        pasteGuideModal.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Initialize Saved Draft & Photo Workspace
+            loadSavedDraft();
+            renderPhotoWorkspace();
+        });
+    </script>
+</body>
+</html>
